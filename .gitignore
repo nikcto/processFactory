@@ -37,6 +37,9 @@ blob-report/
 # Local planning notes
 docs/plans/*.md
 
+# Local agent skills and reference data
+/.agents/
+
 # Prepared Windows runtime, database, logs and local credentials
 .runtime/
 frontend/.runtime/
