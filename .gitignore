@@ -37,8 +37,11 @@ blob-report/
 # Local planning notes
 docs/plans/*.md
 
-# Local agent skills and reference data
+# Local agent skills, profiles and instructions
 /.agents/
+/.codex/
+/AGENTS.md
+/GEMINI.md
 
 # Prepared Windows runtime, database, logs and local credentials
 .runtime/
