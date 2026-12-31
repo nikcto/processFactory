@@ -1,0 +1,175 @@
+acceptance_checks CHECK ((document_version >= 1))
+acceptance_checks FOREIGN KEY (checked_by_user_id) REFERENCES users(id) ON DELETE SET NULL
+acceptance_checks FOREIGN KEY (project_id) REFERENCES projects(id) ON DELETE CASCADE
+acceptance_checks FOREIGN KEY (run_id) REFERENCES shift_runs(id) ON DELETE RESTRICT
+acceptance_checks INDEX btree (checked_by_user_id)
+acceptance_checks INDEX btree (project_id, created_at DESC)
+acceptance_checks INDEX btree (run_id)
+acceptance_checks PRIMARY KEY (id)
+acceptance_checks.checked_by_user_id uuid
+acceptance_checks.created_at timestamp with time zone NOT NULL DEFAULT now()
+acceptance_checks.criteria_jsonb jsonb NOT NULL
+acceptance_checks.document_version integer NOT NULL
+acceptance_checks.id uuid NOT NULL
+acceptance_checks.passed boolean NOT NULL
+acceptance_checks.project_id uuid NOT NULL
+acceptance_checks.run_id uuid NOT NULL
+acceptance_checks.sheet_key character varying(64) NOT NULL
+invites CHECK (((role)::text = ANY ((ARRAY['leader'::character varying, 'analyst'::character varying, 'developer'::character varying, 'checker'::character varying])::text[])))
+invites CHECK (((used_count >= 0) AND (used_count <= max_uses)))
+invites CHECK ((max_uses >= 1))
+invites FOREIGN KEY (created_by_user_id) REFERENCES users(id) ON DELETE SET NULL
+invites FOREIGN KEY (team_id) REFERENCES teams(id) ON DELETE CASCADE
+invites INDEX btree (created_by_user_id)
+invites INDEX btree (team_id)
+invites PRIMARY KEY (id)
+invites UNIQUE (code_hash)
+invites.code_hash character varying(64) NOT NULL
+invites.created_at timestamp with time zone NOT NULL DEFAULT now()
+invites.created_by_user_id uuid
+invites.expires_at timestamp with time zone NOT NULL
+invites.id uuid NOT NULL
+invites.max_uses integer NOT NULL DEFAULT 1
+invites.revoked_at timestamp with time zone
+invites.role character varying(32) NOT NULL
+invites.team_id uuid NOT NULL
+invites.used_count integer NOT NULL DEFAULT 0
+loss_cases CHECK (((status)::text = ANY ((ARRAY['draft'::character varying, 'applied'::character varying])::text[])))
+loss_cases CHECK ((version >= 1))
+loss_cases FOREIGN KEY (project_id) REFERENCES projects(id) ON DELETE CASCADE
+loss_cases INDEX btree (project_id, sheet_key, created_at DESC)
+loss_cases PRIMARY KEY (id)
+loss_cases.analysis_jsonb jsonb NOT NULL
+loss_cases.created_at timestamp with time zone NOT NULL DEFAULT now()
+loss_cases.id uuid NOT NULL
+loss_cases.muda_type character varying(64) NOT NULL
+loss_cases.node_or_edge_id character varying(64) NOT NULL
+loss_cases.node_title character varying(200) NOT NULL
+loss_cases.observation text NOT NULL
+loss_cases.project_id uuid NOT NULL
+loss_cases.sheet_key character varying(64) NOT NULL
+loss_cases.status character varying(32) NOT NULL DEFAULT 'draft'::character varying
+loss_cases.updated_at timestamp with time zone NOT NULL DEFAULT now()
+loss_cases.version integer NOT NULL DEFAULT 1
+project_sheets CHECK (((view_level)::text = ANY ((ARRAY['stations'::character varying, 'steps'::character varying])::text[])))
+project_sheets CHECK ((duration_min > 0))
+project_sheets CHECK ((schema_version >= 1))
+project_sheets CHECK ((takt_sec > 0))
+project_sheets CHECK ((target_output >= 0))
+project_sheets CHECK ((vpp_limit_min > (0)::numeric))
+project_sheets FOREIGN KEY (project_id) REFERENCES projects(id) ON DELETE CASCADE
+project_sheets INDEX btree (project_id, sort_order)
+project_sheets PRIMARY KEY (id)
+project_sheets UNIQUE (project_id, sheet_key)
+project_sheets.duration_min integer NOT NULL DEFAULT 20
+project_sheets.finance_jsonb jsonb NOT NULL
+project_sheets.graph_jsonb jsonb NOT NULL
+project_sheets.id uuid NOT NULL
+project_sheets.manual_marks_jsonb jsonb NOT NULL DEFAULT '[]'::jsonb
+project_sheets.name character varying(200) NOT NULL
+project_sheets.nzp_jsonb jsonb NOT NULL
+project_sheets.project_id uuid NOT NULL
+project_sheets.safety_personnel_jsonb jsonb NOT NULL
+project_sheets.schema_version integer NOT NULL DEFAULT 2
+project_sheets.sheet_key character varying(64) NOT NULL
+project_sheets.shift_config_jsonb jsonb NOT NULL
+project_sheets.shift_label character varying(120) NOT NULL
+project_sheets.sort_order integer NOT NULL DEFAULT 0
+project_sheets.takt_sec integer NOT NULL DEFAULT 120
+project_sheets.target_output integer NOT NULL DEFAULT 10
+project_sheets.time_unit_confirmed boolean NOT NULL DEFAULT false
+project_sheets.view_level character varying(16) NOT NULL DEFAULT 'stations'::character varying
+project_sheets.vpp_limit_min numeric(10,2) NOT NULL DEFAULT 10.00
+projects CHECK ((schema_version >= 1))
+projects CHECK ((version >= 1))
+projects FOREIGN KEY (team_id) REFERENCES teams(id) ON DELETE CASCADE
+projects INDEX btree (team_id, updated_at DESC)
+projects PRIMARY KEY (id)
+projects.active_sheet_id character varying(64) NOT NULL
+projects.compare_baseline_sheet_id character varying(64)
+projects.created_at timestamp with time zone NOT NULL DEFAULT now()
+projects.id uuid NOT NULL
+projects.name character varying(200) NOT NULL
+projects.schema_version integer NOT NULL DEFAULT 2
+projects.team_id uuid NOT NULL
+projects.template_code character varying(64) NOT NULL
+projects.updated_at timestamp with time zone NOT NULL DEFAULT now()
+projects.version integer NOT NULL DEFAULT 1
+refresh_tokens FOREIGN KEY (replaced_by_id) REFERENCES refresh_tokens(id) ON DELETE SET NULL
+refresh_tokens FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+refresh_tokens INDEX btree (family_id)
+refresh_tokens INDEX btree (replaced_by_id)
+refresh_tokens INDEX btree (user_id)
+refresh_tokens PRIMARY KEY (id)
+refresh_tokens UNIQUE (token_hash)
+refresh_tokens.created_at timestamp with time zone NOT NULL DEFAULT now()
+refresh_tokens.expires_at timestamp with time zone NOT NULL
+refresh_tokens.family_id uuid NOT NULL
+refresh_tokens.id uuid NOT NULL
+refresh_tokens.replaced_by_id uuid
+refresh_tokens.revoked_at timestamp with time zone
+refresh_tokens.token_hash character varying(64) NOT NULL
+refresh_tokens.user_id uuid NOT NULL
+seed_history PRIMARY KEY (seed_key)
+seed_history.applied_at timestamp with time zone NOT NULL DEFAULT now()
+seed_history.seed_key character varying(64) NOT NULL
+seed_history.seed_version integer NOT NULL
+shift_runs CHECK ((((valid_output = (0)::numeric) AND (division_by_zero = true) AND (unit_cost_rub IS NULL)) OR ((valid_output IS NULL) AND (unit_cost_rub IS NULL)) OR ((valid_output > (0)::numeric) AND (division_by_zero = false))))
+shift_runs CHECK (((bottleneck_load_pct IS NULL) OR (bottleneck_load_pct >= (0)::numeric)))
+shift_runs CHECK (((raw_output IS NULL) OR (raw_output >= 0)))
+shift_runs CHECK (((unit_cost_rub IS NULL) OR (unit_cost_rub >= (0)::numeric)))
+shift_runs CHECK (((valid_output IS NULL) OR (valid_output >= (0)::numeric)))
+shift_runs CHECK (((vpp_min IS NULL) OR (vpp_min >= (0)::numeric)))
+shift_runs CHECK ((nzp_qty >= (0)::numeric))
+shift_runs CHECK ((nzp_rub >= (0)::numeric))
+shift_runs CHECK ((project_version >= 1))
+shift_runs CHECK ((revenue_rub >= (0)::numeric))
+shift_runs CHECK ((schema_version >= 1))
+shift_runs CHECK ((total_cost_rub >= (0)::numeric))
+shift_runs FOREIGN KEY (created_by_user_id) REFERENCES users(id) ON DELETE SET NULL
+shift_runs FOREIGN KEY (project_id) REFERENCES projects(id) ON DELETE CASCADE
+shift_runs INDEX btree (created_by_user_id)
+shift_runs INDEX btree (project_id, sheet_key, created_at DESC)
+shift_runs PRIMARY KEY (id)
+shift_runs.bottleneck_load_pct numeric(38,18)
+shift_runs.bottleneck_node character varying(200)
+shift_runs.created_at timestamp with time zone NOT NULL DEFAULT now()
+shift_runs.created_by_user_id uuid
+shift_runs.division_by_zero boolean NOT NULL DEFAULT false
+shift_runs.engine_version character varying(32) NOT NULL
+shift_runs.id uuid NOT NULL
+shift_runs.input_hash character varying(64) NOT NULL
+shift_runs.input_snapshot_jsonb jsonb NOT NULL
+shift_runs.marks_jsonb jsonb NOT NULL
+shift_runs.nzp_qty numeric(38,18) NOT NULL
+shift_runs.nzp_rub numeric(14,2) NOT NULL
+shift_runs.profit_rub numeric(14,2) NOT NULL
+shift_runs.project_id uuid NOT NULL
+shift_runs.project_version integer NOT NULL
+shift_runs.raw_output integer
+shift_runs.revenue_rub numeric(14,2) NOT NULL
+shift_runs.schema_version integer NOT NULL
+shift_runs.sheet_key character varying(64) NOT NULL
+shift_runs.summary_jsonb jsonb NOT NULL
+shift_runs.total_cost_rub numeric(14,2) NOT NULL
+shift_runs.unit_cost_rub numeric(14,2)
+shift_runs.valid_output numeric(38,18)
+shift_runs.vpp_min numeric(38,18)
+teams PRIMARY KEY (id)
+teams UNIQUE (code)
+teams.code character varying(64) NOT NULL
+teams.created_at timestamp with time zone NOT NULL DEFAULT now()
+teams.id uuid NOT NULL
+teams.title character varying(200) NOT NULL
+users CHECK (((role)::text = ANY ((ARRAY['leader'::character varying, 'analyst'::character varying, 'developer'::character varying, 'checker'::character varying])::text[])))
+users FOREIGN KEY (team_id) REFERENCES teams(id) ON DELETE CASCADE
+users INDEX btree (team_id)
+users PRIMARY KEY (id)
+users UNIQUE (login)
+users.created_at timestamp with time zone NOT NULL DEFAULT now()
+users.id uuid NOT NULL
+users.is_active boolean NOT NULL DEFAULT true
+users.login character varying(64) NOT NULL
+users.password_hash text NOT NULL
+users.role character varying(32) NOT NULL
+users.team_id uuid NOT NULL

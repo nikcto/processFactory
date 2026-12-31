@@ -1,0 +1,38 @@
+.map-problem-content { overflow-wrap:anywhere; }
+.map-problem-object { margin:0 0 16px; color:var(--text-secondary); font-weight:600; }
+.map-problem-fields { display:grid; grid-template-columns:minmax(0,1fr); gap:16px; border:0; padding:0; margin:0; min-inline-size:0; }
+.map-problem-dialog .field { display:flex; flex-direction:column; gap:6px; min-inline-size:0; font-weight:600; margin:0; }
+.map-problem-dialog :is(select,textarea,button) { max-inline-size:100%; min-block-size:44px; line-height:1.4; white-space:normal; overflow-wrap:anywhere; block-size:auto; }
+.map-problem-dialog :is(select,textarea) { font-weight:400; }
+.map-problem-dialog textarea { resize:vertical; }
+.map-problem-fields :is(textarea,select)[aria-invalid=true] { border-color:var(--status-danger); }
+.map-problem-fields p { margin:-10px 0 0; }
+.map-problem-dialog .error-text { color:var(--status-danger); }
+.map-problem-actions { display:flex; flex-wrap:wrap; gap:8px; margin-block-start:20px; padding-block:16px env(safe-area-inset-bottom); border-block-start:1px solid var(--border-subtle); }
+
+.rust-canvas .map-problem-marker { box-sizing:border-box; position:absolute; inline-size:44px; min-inline-size:44px; block-size:44px; min-block-size:44px; display:grid; place-items:center; padding:8px; border:0; background:transparent; transform:translate(-50%,-50%); z-index:1; line-height:1; touch-action:manipulation; }
+.map-problem-marker svg { inline-size:28px; block-size:28px; overflow:visible; }
+.map-problem-marker rect { fill:var(--status-warning-bg); stroke:var(--status-warning); stroke-width:1.5; }
+.map-problem-marker text { font-size:12px; font-weight:600; fill:var(--status-warning); stroke:none; }
+.map-problem-marker:hover rect { stroke-width:2.5; }
+
+.map-problem-list { border-block-start:1px solid var(--border-subtle); margin-block-start:20px; min-inline-size:0; flex-basis:100%; overflow-wrap:anywhere; }
+.map-problem-list>summary { cursor:pointer; padding:12px 0; min-block-size:44px; }
+#map-problem-list:focus-visible { outline:2px solid var(--focus-ring); outline-offset:2px; }
+.map-problem-list button { inline-size:100%; min-block-size:44px; overflow-wrap:anywhere; }
+#map-problem-open { color:var(--action); border-color:var(--action); }
+.map-problem-list ul { list-style:none; padding:0; margin:12px 0; }
+.map-problem-list li { border-block-end:1px solid var(--border-subtle); }
+.map-problem-list li>button { border:0; border-inline-start:3px solid transparent; border-radius:0; padding:10px; text-align:start; align-items:flex-start; flex-direction:column; gap:4px; }
+.map-problem-list li>button[aria-pressed=true] { background:var(--bg-selected); border-color:var(--action); color:var(--text-primary); }
+.map-problem-list li>button>span { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.map-problem-list small { color:var(--status-warning); font-size:.8125rem; font-weight:600; }
+.map-problem-list small[data-applied=true] { color:var(--status-success); }
+.map-problem-detail p { white-space:pre-wrap; margin:4px 0 12px; }
+.map-problem-save-notice { position:fixed; bottom:max(32px,env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%); z-index:var(--z-sticky); pointer-events:none; animation:pf-notice-hide 0s 4s forwards; margin:0; padding:10px 16px; inline-size:max-content; max-inline-size:90vw; overflow-wrap:anywhere; color:var(--status-success); background:var(--status-success-bg); border:1px solid currentColor; border-radius:var(--radius-control); }
+@keyframes pf-notice-hide { to { visibility:hidden; } }
+@media(max-width:767px) {
+  .map-problem-content .map-problem-actions { flex-direction:column; }
+  .map-problem-content .map-problem-actions button { inline-size:100%; }
+  .map-problem-content :is(select,textarea) { font-size:max(16px,1rem); }
+}

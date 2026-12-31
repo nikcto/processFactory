@@ -118,7 +118,7 @@ try {
         } finally { Pop-Location }
     }
     if (-not (Test-Path -LiteralPath (Join-Path $ProjectRoot 'frontend\dist\index.html'))) {
-        throw 'Frontend build is missing. Run start-local.cmd -Build.'
+        throw 'Frontend build is missing. Run start-reference-local.cmd -Build.'
     }
 
     & $PgCtl -D $PgData status *> $null
@@ -139,7 +139,7 @@ try {
     }
     Write-Host 'Application: http://localhost:3000'
     Write-Host 'API docs:    http://localhost:3000/api/docs'
-    Write-Host 'Stop:        stop-local.cmd'
+    Write-Host 'Stop:        stop-reference-local.cmd'
 } catch {
     Write-Host $_.Exception.Message -ForegroundColor Red
     exit 1

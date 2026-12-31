@@ -1,0 +1,183 @@
+{
+  "id": "default",
+  "name": "Лист 1",
+  "schemaVersion": 3,
+  "viewLevel": "stations",
+  "shiftConfig": {
+    "shiftLabel": "Лист 1",
+    "durationMin": 20,
+    "taktSec": 120,
+    "targetOutput": 10,
+    "vppLimitMin": 10,
+    "timeUnitConfirmed": false,
+    "qualityYieldPct": 100,
+    "reworkUnits": 0,
+    "defectUnits": 0,
+    "initialPipelineWip": false,
+    "initialWipByEdge": {},
+    "singleSharedLogist": true,
+    "marksMode": "auto",
+    "controlMarkMinutes": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20
+    ],
+    "planProfile": "linear"
+  },
+  "groups": [],
+  "nodes": [
+    {
+      "id": "default_wh",
+      "kind": "warehouse",
+      "title": "Склад",
+      "x": 80,
+      "y": 180,
+      "timeValue": 0,
+      "timeUnit": "сек",
+      "staff": 0,
+      "overheadRub": 0,
+      "locked": false
+    },
+    {
+      "id": "default_op_1",
+      "kind": "workstation",
+      "title": "Рабочее место 1",
+      "x": 320,
+      "y": 180,
+      "timeValue": 60,
+      "timeUnit": "сек",
+      "staff": 1,
+      "executionMode": "serial",
+      "overheadRub": 0,
+      "locked": false
+    },
+    {
+      "id": "default_out",
+      "kind": "output",
+      "title": "Выпуск",
+      "x": 560,
+      "y": 180,
+      "timeValue": 0,
+      "timeUnit": "сек",
+      "staff": 0,
+      "overheadRub": 0,
+      "locked": false
+    }
+  ],
+  "edges": [
+    {
+      "id": "default_edge_1",
+      "from": "default_wh",
+      "to": "default_op_1",
+      "method": "Вручную",
+      "timeValue": 2,
+      "timeUnit": "сек",
+      "batchSize": 1,
+      "bufferCapacity": null,
+      "costRub": 0
+    },
+    {
+      "id": "default_edge_2",
+      "from": "default_op_1",
+      "to": "default_out",
+      "method": "Вручную",
+      "timeValue": 2,
+      "timeUnit": "сек",
+      "batchSize": 1,
+      "bufferCapacity": null,
+      "costRub": 0
+    }
+  ],
+  "stickies": [],
+  "manualMarks": [],
+  "nzpItems": [],
+  "safety": {
+    "accidentsCount": 0,
+    "nearMissCount": 0,
+    "violations": [
+      {
+        "id": "ot_1",
+        "title": "Работа без СИЗов (перчатки, очки, кепка)",
+        "count": 0
+      },
+      {
+        "id": "ot_2",
+        "title": "Хождение операторов по площадке / покидание рабочего места",
+        "count": 0
+      },
+      {
+        "id": "ot_3",
+        "title": "Выполнение участниками не своих функций",
+        "count": 0
+      },
+      {
+        "id": "ot_4",
+        "title": "Складирование тары в несколько ярусов",
+        "count": 0
+      },
+      {
+        "id": "ot_5",
+        "title": "Пользование мобильными телефонами",
+        "count": 0
+      },
+      {
+        "id": "ot_6",
+        "title": "Перемещение тары с комплектующими в руках",
+        "count": 0
+      },
+      {
+        "id": "ot_7",
+        "title": "Падение комплектующих со стола",
+        "count": 0
+      },
+      {
+        "id": "ot_8",
+        "title": "Подвижность (ножки не закреплены) рабочих столов",
+        "count": 0
+      }
+    ]
+  },
+  "personnel": {
+    "workScore": 8,
+    "teamScore": 8,
+    "leaderScore": 8,
+    "idleLimitPct": 10
+  },
+  "finance": {
+    "operatorWageRub": 15000,
+    "logistWageRub": 17000,
+    "logistCount": 0,
+    "otkWageRub": 8000,
+    "otkCount": 0,
+    "prodLeadWageRub": 40000,
+    "laborManagerWageRub": 25000,
+    "imprManagerWageRub": 20000,
+    "imprManagerCount": 2,
+    "areaRatePerSqmRub": 1800,
+    "totalAreaSqm": 0,
+    "tableCostRub": 6000,
+    "screwdriverCostRub": 12000,
+    "screwdriversCount": 0,
+    "materialCostPerUnitRub": 15000,
+    "fixedOverheadOhrRub": 95000,
+    "safetyFinePerViolationRub": 2000,
+    "revenuePerUnitRub": 70000,
+    "clientClaimsRub": 0,
+    "costPeriod": "shift",
+    "shiftCountPerPeriod": 1,
+    "workingDaysPerPeriod": 1,
+    "depreciationPeriodShifts": 1,
+    "depreciationMode": "per_period_allocated",
+    "costAccountingMode": "normalized_period",
+    "deriveCountsFromGraph": true,
+    "fixedOverheadAllocationFactor": 1
+  },
+  "testDivZeroMode": false
+}

@@ -1,0 +1,170 @@
+.hierarchy-pathbar #structure-menu{display:block;flex:none}
+#structure-menu .ui-menu__content{inset-inline:auto 0;max-inline-size:min(320px,calc(100vw - 16px))}
+.hierarchy-pathbar .hierarchy-path{overflow-x:auto;white-space:nowrap;scrollbar-width:thin}
+.hierarchy-pathbar .hierarchy-path>*{flex:none}
+.hierarchy-pathbar .hierarchy-path h1{max-width:48ch;text-overflow:ellipsis;overflow:hidden}
+.hierarchy-pathbar .hierarchy-path button{padding-inline:4px}
+.hierarchy-objects-toggle[aria-expanded=true],.hierarchy-object-list li:has(>[aria-pressed=true]){background:var(--bg-selected);color:var(--action)}
+.hierarchy-object-list li{border-bottom:1px solid var(--border-subtle);padding:4px 12px}
+.hierarchy-object-list li:hover{background:var(--bg-hover)}
+.hierarchy-panel>input[type=search]{margin:8px 12px;inline-size:calc(100% - 24px)}
+.editor-layout .editor-canvas-column>.hierarchy-panel{max-height:32dvh;border-bottom:1px solid var(--border-subtle)}
+.rust-node.containers rect{stroke:var(--action);stroke-dasharray:5 3;fill:var(--blue-50)}
+.rust-node.containers{cursor:pointer}.hierarchy-port{cursor:pointer}.hierarchy-port:hover{fill:var(--action)}
+.hierarchy-form fieldset{max-height:35dvh;overflow:auto}.hierarchy-form section{margin-top:16px}
+.editor-layout dialog[open]{display:flex;flex-direction:column;padding:0;border:1px solid var(--border-subtle);border-radius:var(--radius-dialog);width:min(360px,calc(100vw - 16px));max-height:86dvh;box-shadow:var(--shadow-overlay)}
+.editor-layout dialog::backdrop{background:rgb(23 43 64 / 35%)}
+.editor-layout dialog>.palette,.editor-layout dialog>.inspector-wrap{max-block-size:none;width:100%;overflow:auto}
+@media(max-width:1099px){.hierarchy-pathbar{padding:4px 8px;flex-wrap:wrap}.hierarchy-pathbar .hierarchy-path{flex:1 1 100%;order:-1}.hierarchy-pathbar #structure-menu{order:3;margin-inline-start:auto}.hierarchy-pathbar .hierarchy-path h1{font-size:.875rem}.editor-layout .editor-canvas-column>.hierarchy-panel{max-height:44dvh}.editor-layout .hierarchy-object-list button{min-height:44px}.editor-layout .editor-canvas-column:has(.hierarchy-panel){overflow:auto}.validator-strip button{padding-inline:6px}.editor-layout>.editor-toolrail{flex:none}.editor-layout .editor-canvas-column>.hierarchy-panel .editor-panel-header{position:sticky;top:0;background:var(--bg-surface);z-index:1}}
+
+
+.hierarchy-pathbar .hierarchy-full-path .ui-menu__content { max-block-size: 50dvh; overflow:auto; max-inline-size:calc(100vw - 24px); }
+.hierarchy-full-path button[aria-current=page] { font-weight:700; }
+@media(max-width:600px){
+  .hierarchy-pathbar .hierarchy-full-path { display:block; order:2; }
+  .hierarchy-pathbar .hierarchy-path .hierarchy-crumb {display:none}
+  .hierarchy-pathbar .hierarchy-path h1 {max-inline-size:100%;}
+  .hierarchy-pathbar .hierarchy-full-path .ui-menu__content { position:fixed; inset:35dvh 12px auto; inline-size:auto; }
+  .hierarchy-pathbar .hierarchy-full-path button { white-space:normal; overflow-wrap:anywhere; min-height:44px; }
+  .editor-workspace .validator-strip { flex-wrap:nowrap; overflow-x:auto; }
+  .editor-workspace .validator-strip button { flex:none; }
+  .editor-workspace .validator-strip .validator-trigger { flex: 0 1 142px; min-inline-size: 110px; line-height: 1.25; }
+}
+
+@media (max-width: 1099px) {
+  .editor-layout .editor-canvas-column > .rust-canvas { min-height: 192px; }
+  .editor-layout .editor-canvas-column:has(> .buffer-playback[open]) > .rust-canvas { min-height: clamp(248px, 32dvh, 320px); }
+  .editor-workspace:has(dialog[data-editor-drawer="inspector"][open]) .inspector-trigger { visibility: hidden; }
+}
+@media (min-width: 1100px) {
+  .editor-layout .palette > select { min-width: 0; width: 100%; font-size: .8125rem; padding-inline: 4px; }
+}
+
+/* Reserve real grid tracks so the SVG's measured viewport excludes both panels. */
+@media screen and (min-width: 1100px) {
+  .editor-workspace .editor-layout {
+    --editor-palette-width: 224px;
+    --inspector-width: 304px;
+    grid-template-columns: 64px minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .editor-workspace .editor-layout.has-palette { grid-template-columns: 64px var(--editor-palette-width) minmax(0, 1fr); }
+  .editor-workspace .editor-layout.has-inspector { grid-template-columns: 64px minmax(0, 1fr) var(--inspector-width); }
+  .editor-workspace .editor-layout.has-palette.has-inspector { grid-template-columns: 64px var(--editor-palette-width) minmax(0, 1fr) var(--inspector-width); }
+  .editor-workspace .hierarchy-pathbar { padding-inline: 16px; }
+  .editor-workspace .editor-toolrail { padding-block: 10px; }
+  .editor-toolrail .toolrail-primary button:first-child { margin-block-end: 8px; }
+  .editor-toolrail .toolrail-primary button:last-child { margin-block-start: 8px; }
+}
+.editor-workspace .validator-strip { gap: 6px; background: var(--bg-surface); }
+.editor-workspace .validator-strip > button { font-size: .8125rem; min-height: 32px; padding-inline: 10px; }
+.validator-strip .live-kpi-chip { background: none; border: 0; border-radius: 0; border-inline-start: 1px solid var(--border-subtle); }
+.validator-strip .queue-switch { margin-inline-start: auto; }
+.validator-strip .queue-switch[aria-expanded=true],
+.palette-quick-tools button[aria-pressed=true] { color: var(--action); background: var(--bg-selected); border-color: var(--action); }
+.editor-workspace .editor-toolrail { background: var(--bg-surface); }
+.editor-toolrail .toolrail-primary button { gap: 4px; border-radius: 7px; border-color: transparent; }
+.editor-toolrail .toolrail-primary button small { font-size: .6875rem; font-weight: 500; }
+.editor-toolrail .toolrail-primary button:is([aria-pressed=true], [aria-expanded=true]) { color: var(--action); background: var(--bg-selected); }
+.editor-toolrail .toolrail-primary button[aria-pressed=true] small { font-weight: 700; }
+.editor-layout .palette-header-row h2 { font-size: .875rem; color: var(--text-primary); }
+.editor-layout .palette-quick-tools button { flex: 1 1 auto; min-width: 0; }
+.editor-layout .palette-cards button { gap: 5px; padding: 6px; border-radius: 6px; overflow-wrap: anywhere; }
+.editor-layout .palette-preview { border-block-start-width: 3px; }
+.editor-layout .palette > button:not(:disabled) { color: var(--status-danger); }
+.editor-layout .inspector-wrap > .editor-panel-header { position: sticky; top: 0; background: var(--bg-surface); z-index: 1; }
+.editor-layout :is(.palette-collapse-btn, .inspector-wrap > .editor-panel-header > button) { font-size: 1.125rem; color: var(--text-secondary); min-width: 30px; padding: 0; }
+
+.rust-canvas { --bg-canvas: #f7f9fc; --diagram-grid: #ccd6e4; }
+.rust-canvas .rust-node > path { stroke-linecap: round; stroke-width: 3; }
+.rust-canvas .rust-node:not(.selected, .containers, :focus-visible) > rect { stroke: #aab8ca; }
+.rust-canvas .rust-node:is(:hover, :focus-visible, .selected) > rect { stroke: var(--action); }
+.rust-canvas .rust-node.selected > rect { stroke-width: 2.5; fill: var(--bg-selected); }
+.rust-canvas .rust-node > text:not(:first-of-type) { fill: var(--text-secondary); }
+.rust-canvas :is(.rust-node, .rust-edge) > text { font-variant-numeric: tabular-nums; }
+.rust-canvas .rust-edge > text { stroke-width: 5; font-weight: 500; }
+.rust-canvas .rust-edge:is(:hover, :focus-visible, .selected) .edge-line { stroke: var(--action); }
+.rust-canvas .rust-edge.selected > text { fill: var(--action); font-weight: 600; }
+.rust-canvas .rust-edge.selected .edge-line { stroke-width: 3; }
+.rust-canvas :is(.rust-node, .rust-edge):focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 4px; }
+
+/* Dock below the SVG: neither a fitted node nor a problem marker sits under zoom controls. */
+@media screen {
+  .editor-layout .editor-canvas-column > .rust-canvas { display: flex; flex-direction: column; }
+  .editor-canvas-column > .rust-canvas .process-canvas { flex: 1 1 0; position: static; min-block-size: 0; }
+  .rust-canvas .canvas-controls {
+    position: static; flex: none; max-inline-size: 100%; justify-content: center;
+    padding: 4px; gap: 2px; border-radius: 0; border-width: 1px 0 0;
+  }
+  .rust-canvas .canvas-controls button {
+    min-width: 34px; min-height: 32px; gap: 6px; padding-inline: 8px; font-size: .8125rem;
+    border-color: transparent; font-weight: 500; font-variant-numeric: tabular-nums;
+  }
+  .rust-canvas .canvas-controls button:nth-child(2) { min-width: 54px; }
+  .rust-canvas .canvas-controls button:nth-child(4) { margin-inline-start: 6px; }
+  .rust-canvas .canvas-controls svg { width: 17px; height: 17px; }
+  .rust-canvas .canvas-controls button:last-child:not(:disabled) { color: var(--action); background: var(--bg-selected); }
+}
+@media (hover: hover) {
+  .editor-toolrail .toolrail-primary button:hover:not(:disabled),
+  .rust-canvas .canvas-controls button:hover:not(:disabled) { background: var(--bg-hover); color: var(--action); border-color: var(--border-subtle); }
+}
+@media (max-width: 1099px), (pointer: coarse) {
+  .editor-workspace .validator-strip > button,
+  .editor-workspace .canvas-controls button,
+  .editor-layout :is(.palette-collapse-btn, .editor-panel-header > button, .palette-quick-tools button, .rust-list button) {
+    min-height: 44px; min-width: 44px; height: auto;
+  }
+  .editor-workspace .validator-strip { min-height: 46px; }
+}
+@media (max-width: 1099px) {
+  .editor-layout .toolrail-primary { width: 100%; justify-content: center; }
+  .editor-layout .toolrail-primary button { flex: 1 1 52px; max-inline-size: 88px; }
+  .editor-workspace .validator-strip > button { padding-inline: 6px; font-size: .75rem; }
+}
+.hierarchy-path .path-selection { display: none; }
+@media screen and (max-width: 760px) {
+  /* Keep the tools in normal flow, below the canvas and its queue panel. */
+  .editor-layout > .editor-toolrail {
+    order: 3; z-index: auto;
+    border-block-start: 1px solid var(--border-subtle); border-block-end: 0;
+  }
+  .editor-layout > .editor-canvas-column { overflow: auto; }
+  .hierarchy-path h1:has(.path-selection) .path-level-title { display: none; }
+  .hierarchy-path .path-selection { display: inline; color: var(--action); white-space: nowrap; }
+  .rust-canvas .canvas-controls button.focus-selection:not(:disabled) {
+    background: var(--action); color: var(--bg-surface); font-weight: 600;
+  }
+}
+@media (max-width: 420px) {
+  .rust-canvas .canvas-controls { gap: 0; padding: 2px 0; }
+  .rust-canvas .canvas-controls button { padding-inline: 4px; font-size: .75rem; }
+  .rust-canvas .canvas-controls button:nth-child(4) { margin-inline-start: 0; }
+  .rust-canvas .canvas-controls button:nth-child(n+4) svg { display: none; }
+}
+
+/* The map and its controls keep their own viewport above both data panels. */
+.editor-layout .editor-canvas-column:has(> .vsm-summary) { overflow: auto; }
+.vsm-summary { flex: none; border-block-start: 1px solid var(--border-subtle); font-size: .8125rem; line-height: 1.4; overflow-wrap: anywhere; }
+.vsm-summary .vsm-time { position: static; border: 0; gap: 2px 20px; padding: 8px 14px; font-variant-numeric: tabular-nums; }
+.vsm-summary .vsm-time small { font-size: .75rem; }
+.vsm-problems { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 16px; padding-inline: 14px; background: var(--status-warning-bg); color: var(--status-warning); }
+.vsm-problems p { margin: 0; padding-block-start: 7px; }
+.vsm-problems summary { cursor: pointer; padding-block: 7px; font-weight: 600; }
+.vsm-problems details[open] { flex: 1 1 100%; min-width: 0; }
+.vsm-sources { display: grid; max-height: min(24dvh, 220px); overflow: auto; padding: 3px 3px 8px; gap: 3px; }
+.vsm-sources button { justify-content: start; white-space: normal; text-align: start; overflow-wrap: anywhere; min-inline-size: 0; }
+.vsm-sources button[aria-pressed=true] { background: var(--bg-selected); color: var(--action); border-color: var(--action); }
+@media (max-width: 1099px), (pointer: coarse) {
+  .vsm-problems summary, .vsm-sources button { min-block-size: 44px; padding-block: 12px; }
+}
+@media (max-width: 760px) {
+  .vsm-summary .vsm-time { display: grid; gap: 1px; padding: 6px 10px; }
+  .vsm-problems { padding-inline: 10px; }
+}
+
+.process-canvas:focus-visible { outline: 2px solid var(--action); outline-offset: -2px; }
+.process-canvas[data-tool="zoom"], .process-canvas[data-tool="zoom"] .rust-node { cursor: zoom-in; }
+.process-canvas[data-tool^="add:"], .process-canvas[data-tool^="add:"] .rust-node { cursor: crosshair; }
+.palette-cards button[draggable="true"] { cursor: grab; }
+.palette-cards button[draggable="true"]:active { cursor: grabbing; }

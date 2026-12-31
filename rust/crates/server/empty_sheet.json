@@ -1,0 +1,142 @@
+{
+  "id": "shift_1",
+  "name": "Лист 1",
+  "viewLevel": "stations",
+  "shiftConfig": {
+    "shiftLabel": "Лист 1",
+    "durationMin": 20,
+    "taktSec": 120,
+    "targetOutput": 10,
+    "vppLimitMin": 10.0,
+    "timeUnitConfirmed": false,
+    "qualityYieldPct": 100.0,
+    "reworkUnits": 0.0,
+    "defectUnits": 0.0,
+    "initialPipelineWip": false,
+    "initialWipByEdge": {},
+    "singleSharedLogist": true,
+    "marksMode": "auto",
+    "controlMarkMinutes": [
+      2.0,
+      4.0,
+      6.0,
+      8.0,
+      10.0,
+      12.0,
+      14.0,
+      16.0,
+      18.0,
+      20.0
+    ],
+    "planProfile": "linear"
+  },
+  "groups": [],
+  "nodes": [
+    {
+      "id": "wh",
+      "kind": "warehouse",
+      "title": "Склад",
+      "x": 80.0,
+      "y": 180.0,
+      "timeValue": 0.0,
+      "timeUnit": "сек",
+      "staff": 0,
+      "overheadRub": 0.0,
+      "locked": false
+    },
+    {
+      "id": "op",
+      "kind": "workstation",
+      "title": "Рабочее место 1",
+      "x": 320.0,
+      "y": 180.0,
+      "timeValue": 60.0,
+      "timeUnit": "сек",
+      "staff": 1,
+      "executionMode": "serial",
+      "overheadRub": 0.0,
+      "locked": false
+    },
+    {
+      "id": "out",
+      "kind": "output",
+      "title": "Выпуск",
+      "x": 560.0,
+      "y": 180.0,
+      "timeValue": 0.0,
+      "timeUnit": "сек",
+      "staff": 0,
+      "overheadRub": 0.0,
+      "locked": false
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge_1",
+      "from": "wh",
+      "to": "op",
+      "method": "Вручную",
+      "timeValue": 2.0,
+      "timeUnit": "сек",
+      "batchSize": 1,
+      "bufferCapacity": null,
+      "costRub": 0.0
+    },
+    {
+      "id": "edge_2",
+      "from": "op",
+      "to": "out",
+      "method": "Вручную",
+      "timeValue": 2.0,
+      "timeUnit": "сек",
+      "batchSize": 1,
+      "bufferCapacity": null,
+      "costRub": 0.0
+    }
+  ],
+  "stickies": [],
+  "manualMarks": [],
+  "nzpItems": [],
+  "safety": {
+    "accidentsCount": 0,
+    "nearMissCount": 0,
+    "violations": []
+  },
+  "personnel": {
+    "workScore": 8.0,
+    "teamScore": 8.0,
+    "leaderScore": 8.0,
+    "idleLimitPct": 10.0
+  },
+  "finance": {
+    "operatorWageRub": 15000.0,
+    "logistWageRub": 17000.0,
+    "logistCount": 0,
+    "otkWageRub": 8000.0,
+    "otkCount": 0,
+    "prodLeadWageRub": 40000.0,
+    "laborManagerWageRub": 25000.0,
+    "imprManagerWageRub": 20000.0,
+    "imprManagerCount": 2,
+    "areaRatePerSqmRub": 1800.0,
+    "totalAreaSqm": 0.0,
+    "tableCostRub": 6000.0,
+    "screwdriverCostRub": 12000.0,
+    "screwdriversCount": 0,
+    "materialCostPerUnitRub": 15000.0,
+    "fixedOverheadOhrRub": 95000.0,
+    "safetyFinePerViolationRub": 2000.0,
+    "revenuePerUnitRub": 70000.0,
+    "clientClaimsRub": 0.0,
+    "costPeriod": "shift",
+    "shiftCountPerPeriod": 1,
+    "workingDaysPerPeriod": 1,
+    "depreciationPeriodShifts": 1.0,
+    "depreciationMode": "per_period_allocated",
+    "costAccountingMode": "normalized_period",
+    "deriveCountsFromGraph": true,
+    "fixedOverheadAllocationFactor": 1.0
+  },
+  "testDivZeroMode": false,
+  "schemaVersion": 3
+}

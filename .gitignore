@@ -1,5 +1,6 @@
 # OS & IDE
 .DS_Store
+._*
 *.swp
 *.swo
 .vscode/
@@ -10,6 +11,7 @@
 venv/
 __pycache__/
 *.py[cod]
+*.egg-info/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
@@ -35,7 +37,16 @@ blob-report/
 # Local planning notes
 docs/plans/*.md
 
+# Local agent skills, profiles and instructions
+/.agents/
+/.codex/
+/AGENTS.md
+/GEMINI.md
+
 # Prepared Windows runtime, database, logs and local credentials
 .runtime/
 frontend/.runtime/
 backend/.venv-windows/
+
+# Local reference documents and original submissions
+/материалы_фабрики_и_правки/
