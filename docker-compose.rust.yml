@@ -1,0 +1,59 @@
+name: processfactory-rust
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-process_factory}
+      POSTGRES_PASSWORD: ${PF_DB_ADMIN_PASSWORD:?Set a separate PostgreSQL admin password}
+      APP_USER: ${POSTGRES_USER:-process_factory}
+      APP_PASSWORD: ${POSTGRES_PASSWORD:?Set the application database password}
+    volumes:
+      - rust_pgdata:/var/lib/postgresql/data
+    configs:
+      - source: app_role
+        target: /docker-entrypoint-initdb.d/01-app-role.sql
+    healthcheck:
+      test: ["CMD-SHELL", 'pg_isready -h 127.0.0.1 -U "$$APP_USER" -d "$$POSTGRES_DB"']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  app:
+    build:
+      context: ./rust
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${PF_RUST_PORT:-3001}:8000"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    stop_grace_period: 30s
+    environment:
+      DATABASE_URL: postgresql://db:5432
+      PGUSER: ${POSTGRES_USER:-process_factory}
+      PGDATABASE: ${POSTGRES_DB:-process_factory}
+      PGPASSWORD: ${POSTGRES_PASSWORD:?Set the application database password}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:?Set the JWT signing key}
+      AUTH_MODE: ${AUTH_MODE:-demo}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      REFRESH_COOKIE_NAME: pf_rust_refresh_token
+      BOOTSTRAP_TOKEN: ${BOOTSTRAP_TOKEN:-}
+      DEMO_SEED_PASSWORD: ${DEMO_SEED_PASSWORD:-}
+      CORS_ORIGINS: '${CORS_ORIGINS:-["http://127.0.0.1:${PF_RUST_PORT:-3001}","http://localhost:${PF_RUST_PORT:-3001}"]}'
+
+volumes:
+  rust_pgdata:
+
+configs:
+  app_role:
+    content: |
+      \getenv app_user APP_USER
+      \getenv app_password APP_PASSWORD
+      CREATE ROLE :"app_user" LOGIN PASSWORD :'app_password';
+      GRANT USAGE, CREATE ON SCHEMA public TO :"app_user";

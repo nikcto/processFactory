@@ -1,0 +1,336 @@
+{
+  "isValid": false,
+  "validation": [
+    {
+      "code": "UNCONFIRMED_TIME_UNIT",
+      "severity": "warning",
+      "messageRu": "Единицы времени не подтверждены: сравнение с тактом недоступно.",
+      "entityIds": [],
+      "fieldPath": "shiftConfig.timeUnitConfirmed"
+    },
+    {
+      "code": "SIMULATION_INPUT_UNSUPPORTED",
+      "messageRu": "Для дискретной симуляции требуется безопасное целое количество.",
+      "fieldPath": "sourceUnitsById.default_wh",
+      "entityIds": [],
+      "severity": "error"
+    },
+    {
+      "code": "PROVISIONAL_FINANCE_PERIOD",
+      "severity": "warning",
+      "messageRu": "Финансовая модель предварительная: ставки периода приведены к одной смене; правила периода и амортизации требуют подтверждения.",
+      "entityIds": [
+        "default"
+      ],
+      "fieldPath": "finance.costPeriod"
+    },
+    {
+      "code": "INCOMPLETE_MANUAL_DATA",
+      "severity": "warning",
+      "messageRu": "Выпуск неизвестен: показана неполная сумма затрат с материалами только известного брака; выручка и себестоимость не определены.",
+      "entityIds": [
+        "default"
+      ],
+      "fieldPath": "manualMarks"
+    },
+    {
+      "code": "SIMULATION_INPUT_UNSUPPORTED",
+      "messageRu": "Фактический процент выполнения неизвестен; числовое поле содержит служебный ноль.",
+      "fieldPath": "bzp.orderCompletionPct",
+      "entityIds": [],
+      "severity": "warning"
+    },
+    {
+      "code": "BOTTLENECK_ESTIMATE_ONLY",
+      "messageRu": "Симуляционные измерения станции отсутствуют; нулевые поля являются заполнителями.",
+      "fieldPath": "stationMetrics",
+      "entityIds": [
+        "default_op_1"
+      ],
+      "severity": "warning"
+    },
+    {
+      "code": "UNCONFIRMED_TIME_UNIT",
+      "messageRu": "Единицы времени не подтверждены: сравнение с тактом заблокировано.",
+      "fieldPath": "shiftConfig.timeUnitConfirmed",
+      "entityIds": [],
+      "severity": "warning"
+    },
+    {
+      "code": "BOTTLENECK_ESTIMATE_ONLY",
+      "messageRu": "Предполагаемая станция по введённым длительностям; сравнение с тактом заблокировано. Симуляционные измерения или модель неполны. Конечная подача и ограничения логистики не подтверждают глобальное узкое место.",
+      "fieldPath": "bottleneck",
+      "entityIds": [
+        "default_op_1"
+      ],
+      "severity": "warning"
+    }
+  ],
+  "errors": [
+    {
+      "code": "SIMULATION_INPUT_UNSUPPORTED",
+      "messageRu": "Для дискретной симуляции требуется безопасное целое количество.",
+      "fieldPath": "sourceUnitsById.default_wh",
+      "entityIds": [],
+      "severity": "error"
+    }
+  ],
+  "warnings": [
+    {
+      "code": "UNCONFIRMED_TIME_UNIT",
+      "severity": "warning",
+      "messageRu": "Единицы времени не подтверждены: сравнение с тактом недоступно.",
+      "entityIds": [],
+      "fieldPath": "shiftConfig.timeUnitConfirmed"
+    },
+    {
+      "code": "PROVISIONAL_FINANCE_PERIOD",
+      "severity": "warning",
+      "messageRu": "Финансовая модель предварительная: ставки периода приведены к одной смене; правила периода и амортизации требуют подтверждения.",
+      "entityIds": [
+        "default"
+      ],
+      "fieldPath": "finance.costPeriod"
+    },
+    {
+      "code": "INCOMPLETE_MANUAL_DATA",
+      "severity": "warning",
+      "messageRu": "Выпуск неизвестен: показана неполная сумма затрат с материалами только известного брака; выручка и себестоимость не определены.",
+      "entityIds": [
+        "default"
+      ],
+      "fieldPath": "manualMarks"
+    },
+    {
+      "code": "SIMULATION_INPUT_UNSUPPORTED",
+      "messageRu": "Фактический процент выполнения неизвестен; числовое поле содержит служебный ноль.",
+      "fieldPath": "bzp.orderCompletionPct",
+      "entityIds": [],
+      "severity": "warning"
+    },
+    {
+      "code": "BOTTLENECK_ESTIMATE_ONLY",
+      "messageRu": "Симуляционные измерения станции отсутствуют; нулевые поля являются заполнителями.",
+      "fieldPath": "stationMetrics",
+      "entityIds": [
+        "default_op_1"
+      ],
+      "severity": "warning"
+    },
+    {
+      "code": "UNCONFIRMED_TIME_UNIT",
+      "messageRu": "Единицы времени не подтверждены: сравнение с тактом заблокировано.",
+      "fieldPath": "shiftConfig.timeUnitConfirmed",
+      "entityIds": [],
+      "severity": "warning"
+    },
+    {
+      "code": "BOTTLENECK_ESTIMATE_ONLY",
+      "messageRu": "Предполагаемая станция по введённым длительностям; сравнение с тактом заблокировано. Симуляционные измерения или модель неполны. Конечная подача и ограничения логистики не подтверждают глобальное узкое место.",
+      "fieldPath": "bottleneck",
+      "entityIds": [
+        "default_op_1"
+      ],
+      "severity": "warning"
+    }
+  ],
+  "normalizedGraph": {
+    "stations": [
+      {
+        "id": "default_op_1",
+        "kind": "workstation",
+        "title": "Рабочее место 1",
+        "code": "Рабочее место 1",
+        "isGroup": false,
+        "isOtk": false,
+        "locked": false,
+        "staff": 1,
+        "executionMode": "serial",
+        "durationSec": 60,
+        "elapsedCycleSec": 60,
+        "cycleTimeSource": "steps_sum",
+        "stepIds": [],
+        "overheadRub": 0,
+        "tableCostRub": 0,
+        "equipmentCostRub": 0,
+        "areaSqm": 0
+      },
+      {
+        "id": "default_out",
+        "kind": "output",
+        "title": "Выпуск",
+        "code": "Выпуск",
+        "isGroup": false,
+        "isOtk": false,
+        "locked": false,
+        "staff": 0,
+        "executionMode": "serial",
+        "durationSec": 0,
+        "elapsedCycleSec": 0,
+        "cycleTimeSource": "steps_sum",
+        "stepIds": [],
+        "overheadRub": 0,
+        "tableCostRub": 0,
+        "equipmentCostRub": 0,
+        "areaSqm": 0
+      },
+      {
+        "id": "default_wh",
+        "kind": "warehouse",
+        "title": "Склад",
+        "code": "Склад",
+        "isGroup": false,
+        "isOtk": false,
+        "locked": false,
+        "staff": 0,
+        "executionMode": "serial",
+        "durationSec": 0,
+        "elapsedCycleSec": 0,
+        "cycleTimeSource": "steps_sum",
+        "stepIds": [],
+        "overheadRub": 0,
+        "tableCostRub": 0,
+        "equipmentCostRub": 0,
+        "areaSqm": 0
+      }
+    ],
+    "edges": [
+      {
+        "id": "default_edge_1",
+        "from": "default_wh",
+        "to": "default_op_1",
+        "method": "Вручную",
+        "transportTimeSec": 2,
+        "batchSize": 1,
+        "bufferCapacity": null,
+        "requiresSharedLogist": false,
+        "costRub": 0
+      },
+      {
+        "id": "default_edge_2",
+        "from": "default_op_1",
+        "to": "default_out",
+        "method": "Вручную",
+        "transportTimeSec": 2,
+        "batchSize": 1,
+        "bufferCapacity": null,
+        "requiresSharedLogist": false,
+        "costRub": 0
+      }
+    ],
+    "sourceIds": [
+      "default_wh"
+    ],
+    "outputIds": [
+      "default_out"
+    ],
+    "excludedRefNodeIds": [],
+    "topologicalOrder": [
+      "default_wh",
+      "default_op_1",
+      "default_out"
+    ]
+  },
+  "stationMetrics": [
+    {
+      "stationId": "default_op_1",
+      "title": "Рабочее место 1",
+      "code": "Рабочее место 1",
+      "durationSec": 60,
+      "elapsedCycleSec": 60,
+      "staff": 1,
+      "loadPct": null,
+      "isOverTakt": null,
+      "simulatedUtilizationPct": 0,
+      "busyTimeSec": 0,
+      "availableTimeSec": 0,
+      "processedUnits": 0
+    }
+  ],
+  "criticalPathLowerBoundSec": 64,
+  "criticalPathStationIds": [
+    "default_wh",
+    "default_op_1",
+    "default_out"
+  ],
+  "simulatedVppSec": null,
+  "simulatedValidOutput": 0,
+  "simulatedRawOutput": 0,
+  "effectiveValidOutput": null,
+  "outputStatus": "OK",
+  "simulation": null,
+  "marks": [],
+  "nzp": {
+    "totalQtyWithoutFasteners": 0,
+    "totalRubWithoutFasteners": 0,
+    "deltaQtyWithoutFasteners": 0,
+    "fastenersQty": 0,
+    "items": []
+  },
+  "finance": {
+    "accountingStatus": "PROVISIONAL",
+    "costPeriod": "shift",
+    "costAccountingMode": "normalized_period",
+    "depreciationMode": "per_period_allocated",
+    "derivedOperatorCount": 1,
+    "derivedOtkCount": 0,
+    "derivedLogistCount": 0,
+    "derivedTablesCount": 1,
+    "breakdown": {
+      "operatorsLaborRub": 15000,
+      "otkLaborRub": 0,
+      "logistLaborRub": 0,
+      "managementLaborRub": 105000,
+      "areaRentRub": 0,
+      "tablesAndEquipmentRub": 6000,
+      "fixedOverheadRub": 95000,
+      "nodeOverheadRub": 0,
+      "transportCostRub": 0,
+      "materialsConsumedRub": 0,
+      "safetyFinesRub": 0,
+      "clientClaimsRub": 0,
+      "endingWipReferenceRub": 0
+    },
+    "totalPeriodCostRub": 221000,
+    "revenueRub": 0,
+    "profitRub": -221000,
+    "unitCostRub": null,
+    "divisionByZero": false,
+    "costScopeLabelRu": "Предварительная неполная сумма затрат одной смены: выпуск неизвестен."
+  },
+  "bottleneck": {
+    "stationId": "default_op_1",
+    "title": "Рабочее место 1",
+    "elapsedCycleSec": 60,
+    "loadPct": null,
+    "confidence": "PROVISIONAL_ESTIMATE",
+    "reasonRu": "Предполагаемая станция по введённым длительностям; сравнение с тактом заблокировано. Симуляционные измерения или модель неполны. Конечная подача и ограничения логистики не подтверждают глобальное узкое место."
+  },
+  "personnel": {
+    "totalOperatorsCount": 0,
+    "totalAvailablePersonSec": 0,
+    "totalBusyPersonSec": 0,
+    "personnelIdlePct": null,
+    "stationIdlePct": null,
+    "exceedsIdleLimit": false,
+    "idleLimitPct": 10,
+    "workScore": 8,
+    "teamScore": 8,
+    "leaderScore": 8
+  },
+  "bzp": {
+    "safetyOk": true,
+    "qualityYieldPct": null,
+    "orderCompletionPct": 0,
+    "profitRub": -221000,
+    "personnelIdlePct": null
+  },
+  "taktStatus": "UNCONFIRMED_UNITS",
+  "calculationMetadata": {
+    "engineVersion": "2.2.0-provisional",
+    "schemaVersion": 3,
+    "inputHash": "17abf3cf687f5d6fc2fe432505f56cb4ac1b208ef800c954ea8b3057d2e6da5e",
+    "calculatedAt": "",
+    "isProvisional": true
+  }
+}

@@ -1,6 +1,4 @@
 .venv
-.venv-windows
-.runtime
 venv
 __pycache__
 **/__pycache__

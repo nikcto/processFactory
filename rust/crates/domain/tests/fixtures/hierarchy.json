@@ -1,0 +1,2949 @@
+{
+  "sheet": {
+    "groups": [
+      {
+        "id": "a"
+      },
+      {
+        "id": "b"
+      },
+      {
+        "id": "c"
+      },
+      {
+        "id": "d"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "ref",
+        "kind": "ref"
+      },
+      {
+        "id": "wh",
+        "kind": "warehouse"
+      },
+      {
+        "id": "s4",
+        "kind": "step",
+        "stepNo": 4,
+        "stationGroupId": "a",
+        "dependsOnStepIds": [
+          "s1",
+          "s2",
+          "s1"
+        ]
+      },
+      {
+        "id": "s2",
+        "kind": "step",
+        "stepNo": 2,
+        "stationGroupId": "a"
+      },
+      {
+        "id": "s1",
+        "kind": "step",
+        "stepNo": 1,
+        "stationGroupId": "a"
+      },
+      {
+        "id": "s3",
+        "kind": "step",
+        "stepNo": 3,
+        "stationGroupId": "a",
+        "dependsOnStepIds": []
+      }
+    ],
+    "edges": [
+      {
+        "id": "反",
+        "from": "wh",
+        "to": "a"
+      },
+      {
+        "id": "🛠",
+        "from": "a",
+        "to": "b"
+      },
+      {
+        "id": "",
+        "from": "a",
+        "to": "b"
+      },
+      {
+        "id": "bc",
+        "from": "b",
+        "to": "c"
+      },
+      {
+        "id": "ca",
+        "from": "c",
+        "to": "a"
+      },
+      {
+        "id": "cd",
+        "from": "c",
+        "to": "d"
+      },
+      {
+        "id": "ref-a",
+        "from": "ref",
+        "to": "a"
+      }
+    ],
+    "stickies": [
+      {
+        "id": "note"
+      }
+    ],
+    "hierarchy": {
+      "containers": [
+        {
+          "id": "P",
+          "title": "P",
+          "memberEntityIds": [],
+          "parentContainerId": null
+        },
+        {
+          "id": "C",
+          "title": "C",
+          "memberEntityIds": [],
+          "parentContainerId": "P"
+        },
+        {
+          "id": "D",
+          "title": "D",
+          "memberEntityIds": [
+            "a",
+            "c"
+          ],
+          "parentContainerId": "C"
+        },
+        {
+          "id": "R",
+          "title": "R",
+          "memberEntityIds": [
+            "d"
+          ],
+          "parentContainerId": null
+        }
+      ]
+    }
+  },
+  "projections": [
+    {
+      "focus": {
+        "kind": "sheet"
+      },
+      "patch": {},
+      "expected": {
+        "isValid": true,
+        "focus": {
+          "kind": "sheet"
+        },
+        "entities": [
+          {
+            "id": "P",
+            "kind": "container"
+          },
+          {
+            "id": "R",
+            "kind": "container"
+          },
+          {
+            "id": "b",
+            "kind": "entity"
+          },
+          {
+            "id": "ref",
+            "kind": "entity"
+          },
+          {
+            "id": "wh",
+            "kind": "entity"
+          }
+        ],
+        "ports": [
+          {
+            "id": "hport:[\"container\",\"P\",\"in\",\"bc\"]",
+            "ownerKind": "container",
+            "ownerId": "P",
+            "direction": "in",
+            "edgeId": "bc"
+          },
+          {
+            "id": "hport:[\"container\",\"P\",\"in\",\"反\"]",
+            "ownerKind": "container",
+            "ownerId": "P",
+            "direction": "in",
+            "edgeId": "反"
+          },
+          {
+            "id": "hport:[\"container\",\"P\",\"out\",\"cd\"]",
+            "ownerKind": "container",
+            "ownerId": "P",
+            "direction": "out",
+            "edgeId": "cd"
+          },
+          {
+            "id": "hport:[\"container\",\"P\",\"out\",\"🛠\"]",
+            "ownerKind": "container",
+            "ownerId": "P",
+            "direction": "out",
+            "edgeId": "🛠"
+          },
+          {
+            "id": "hport:[\"container\",\"P\",\"out\",\"\"]",
+            "ownerKind": "container",
+            "ownerId": "P",
+            "direction": "out",
+            "edgeId": ""
+          },
+          {
+            "id": "hport:[\"container\",\"R\",\"in\",\"cd\"]",
+            "ownerKind": "container",
+            "ownerId": "R",
+            "direction": "in",
+            "edgeId": "cd"
+          }
+        ],
+        "materialLinks": [
+          {
+            "edgeId": "bc",
+            "from": {
+              "kind": "entity",
+              "entityId": "b"
+            },
+            "to": {
+              "kind": "port",
+              "portId": "hport:[\"container\",\"P\",\"in\",\"bc\"]"
+            }
+          },
+          {
+            "edgeId": "cd",
+            "from": {
+              "kind": "port",
+              "portId": "hport:[\"container\",\"P\",\"out\",\"cd\"]"
+            },
+            "to": {
+              "kind": "port",
+              "portId": "hport:[\"container\",\"R\",\"in\",\"cd\"]"
+            }
+          },
+          {
+            "edgeId": "反",
+            "from": {
+              "kind": "entity",
+              "entityId": "wh"
+            },
+            "to": {
+              "kind": "port",
+              "portId": "hport:[\"container\",\"P\",\"in\",\"反\"]"
+            }
+          },
+          {
+            "edgeId": "🛠",
+            "from": {
+              "kind": "port",
+              "portId": "hport:[\"container\",\"P\",\"out\",\"🛠\"]"
+            },
+            "to": {
+              "kind": "entity",
+              "entityId": "b"
+            }
+          },
+          {
+            "edgeId": "",
+            "from": {
+              "kind": "port",
+              "portId": "hport:[\"container\",\"P\",\"out\",\"\"]"
+            },
+            "to": {
+              "kind": "entity",
+              "entityId": "b"
+            }
+          }
+        ],
+        "stepDependencies": [],
+        "edgeCoverage": [
+          {
+            "edgeId": "bc",
+            "visibility": "visible"
+          },
+          {
+            "edgeId": "ca",
+            "visibility": "internal"
+          },
+          {
+            "edgeId": "cd",
+            "visibility": "visible"
+          },
+          {
+            "edgeId": "ref-a",
+            "visibility": "navigation"
+          },
+          {
+            "edgeId": "反",
+            "visibility": "visible"
+          },
+          {
+            "edgeId": "🛠",
+            "visibility": "visible"
+          },
+          {
+            "edgeId": "",
+            "visibility": "visible"
+          }
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "focus": {
+        "kind": "group",
+        "groupId": "a"
+      },
+      "patch": {},
+      "expected": {
+        "isValid": true,
+        "focus": {
+          "kind": "group",
+          "groupId": "a"
+        },
+        "entities": [
+          {
+            "id": "s1",
+            "kind": "step"
+          },
+          {
+            "id": "s2",
+            "kind": "step"
+          },
+          {
+            "id": "s3",
+            "kind": "step"
+          },
+          {
+            "id": "s4",
+            "kind": "step"
+          }
+        ],
+        "ports": [
+          {
+            "id": "hport:[\"group\",\"a\",\"in\",\"ca\"]",
+            "ownerKind": "group",
+            "ownerId": "a",
+            "direction": "in",
+            "edgeId": "ca"
+          },
+          {
+            "id": "hport:[\"group\",\"a\",\"in\",\"反\"]",
+            "ownerKind": "group",
+            "ownerId": "a",
+            "direction": "in",
+            "edgeId": "反"
+          },
+          {
+            "id": "hport:[\"group\",\"a\",\"out\",\"🛠\"]",
+            "ownerKind": "group",
+            "ownerId": "a",
+            "direction": "out",
+            "edgeId": "🛠"
+          },
+          {
+            "id": "hport:[\"group\",\"a\",\"out\",\"\"]",
+            "ownerKind": "group",
+            "ownerId": "a",
+            "direction": "out",
+            "edgeId": ""
+          }
+        ],
+        "materialLinks": [],
+        "stepDependencies": [
+          {
+            "id": "hdep:[\"a\",\"s1\",\"s2\"]",
+            "fromStepId": "s1",
+            "toStepId": "s2",
+            "source": "implicit"
+          },
+          {
+            "id": "hdep:[\"a\",\"s1\",\"s4\"]",
+            "fromStepId": "s1",
+            "toStepId": "s4",
+            "source": "explicit"
+          },
+          {
+            "id": "hdep:[\"a\",\"s2\",\"s4\"]",
+            "fromStepId": "s2",
+            "toStepId": "s4",
+            "source": "explicit"
+          }
+        ],
+        "edgeCoverage": [
+          {
+            "edgeId": "bc",
+            "visibility": "outside"
+          },
+          {
+            "edgeId": "ca",
+            "visibility": "visible"
+          },
+          {
+            "edgeId": "cd",
+            "visibility": "outside"
+          },
+          {
+            "edgeId": "ref-a",
+            "visibility": "navigation"
+          },
+          {
+            "edgeId": "反",
+            "visibility": "visible"
+          },
+          {
+            "edgeId": "🛠",
+            "visibility": "visible"
+          },
+          {
+            "edgeId": "",
+            "visibility": "visible"
+          }
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "focus": null,
+      "patch": {},
+      "expected": {
+        "isValid": false,
+        "focus": {
+          "kind": "sheet"
+        },
+        "entities": [
+          {
+            "id": "P",
+            "kind": "container"
+          },
+          {
+            "id": "R",
+            "kind": "container"
+          },
+          {
+            "id": "b",
+            "kind": "entity"
+          },
+          {
+            "id": "ref",
+            "kind": "entity"
+          },
+          {
+            "id": "wh",
+            "kind": "entity"
+          }
+        ],
+        "ports": [
+          {
+            "id": "hport:[\"container\",\"P\",\"in\",\"bc\"]",
+            "ownerKind": "container",
+            "ownerId": "P",
+            "direction": "in",
+            "edgeId": "bc"
+          },
+          {
+            "id": "hport:[\"container\",\"P\",\"in\",\"反\"]",
+            "ownerKind": "container",
+            "ownerId": "P",
+            "direction": "in",
+            "edgeId": "反"
+          },
+          {
+            "id": "hport:[\"container\",\"P\",\"out\",\"cd\"]",
+            "ownerKind": "container",
+            "ownerId": "P",
+            "direction": "out",
+            "edgeId": "cd"
+          },
+          {
+            "id": "hport:[\"container\",\"P\",\"out\",\"🛠\"]",
+            "ownerKind": "container",
+            "ownerId": "P",
+            "direction": "out",
+            "edgeId": "🛠"
+          },
+          {
+            "id": "hport:[\"container\",\"P\",\"out\",\"\"]",
+            "ownerKind": "container",
+            "ownerId": "P",
+            "direction": "out",
+            "edgeId": ""
+          },
+          {
+            "id": "hport:[\"container\",\"R\",\"in\",\"cd\"]",
+            "ownerKind": "container",
+            "ownerId": "R",
+            "direction": "in",
+            "edgeId": "cd"
+          }
+        ],
+        "materialLinks": [
+          {
+            "edgeId": "bc",
+            "from": {
+              "kind": "entity",
+              "entityId": "b"
+            },
+            "to": {
+              "kind": "port",
+              "portId": "hport:[\"container\",\"P\",\"in\",\"bc\"]"
+            }
+          },
+          {
+            "edgeId": "cd",
+            "from": {
+              "kind": "port",
+              "portId": "hport:[\"container\",\"P\",\"out\",\"cd\"]"
+            },
+            "to": {
+              "kind": "port",
+              "portId": "hport:[\"container\",\"R\",\"in\",\"cd\"]"
+            }
+          },
+          {
+            "edgeId": "反",
+            "from": {
+              "kind": "entity",
+              "entityId": "wh"
+            },
+            "to": {
+              "kind": "port",
+              "portId": "hport:[\"container\",\"P\",\"in\",\"反\"]"
+            }
+          },
+          {
+            "edgeId": "🛠",
+            "from": {
+              "kind": "port",
+              "portId": "hport:[\"container\",\"P\",\"out\",\"🛠\"]"
+            },
+            "to": {
+              "kind": "entity",
+              "entityId": "b"
+            }
+          },
+          {
+            "edgeId": "",
+            "from": {
+              "kind": "port",
+              "portId": "hport:[\"container\",\"P\",\"out\",\"\"]"
+            },
+            "to": {
+              "kind": "entity",
+              "entityId": "b"
+            }
+          }
+        ],
+        "stepDependencies": [],
+        "edgeCoverage": [
+          {
+            "edgeId": "bc",
+            "visibility": "visible"
+          },
+          {
+            "edgeId": "ca",
+            "visibility": "internal"
+          },
+          {
+            "edgeId": "cd",
+            "visibility": "visible"
+          },
+          {
+            "edgeId": "ref-a",
+            "visibility": "navigation"
+          },
+          {
+            "edgeId": "反",
+            "visibility": "visible"
+          },
+          {
+            "edgeId": "🛠",
+            "visibility": "visible"
+          },
+          {
+            "edgeId": "",
+            "visibility": "visible"
+          }
+        ],
+        "diagnostics": [
+          {
+            "code": "HIERARCHY_INVALID_STRUCTURE",
+            "fieldPath": "focus",
+            "messageRu": "Некорректный формат выбранного уровня иерархии.",
+            "entityIds": []
+          }
+        ]
+      }
+    },
+    {
+      "focus": {
+        "kind": "group",
+        "groupId": "  "
+      },
+      "patch": {},
+      "expected": {
+        "isValid": false,
+        "focus": {
+          "kind": "sheet"
+        },
+        "entities": [
+          {
+            "id": "P",
+            "kind": "container"
+          },
+          {
+            "id": "R",
+            "kind": "container"
+          },
+          {
+            "id": "b",
+            "kind": "entity"
+          },
+          {
+            "id": "ref",
+            "kind": "entity"
+          },
+          {
+            "id": "wh",
+            "kind": "entity"
+          }
+        ],
+        "ports": [
+          {
+            "id": "hport:[\"container\",\"P\",\"in\",\"bc\"]",
+            "ownerKind": "container",
+            "ownerId": "P",
+            "direction": "in",
+            "edgeId": "bc"
+          },
+          {
+            "id": "hport:[\"container\",\"P\",\"in\",\"反\"]",
+            "ownerKind": "container",
+            "ownerId": "P",
+            "direction": "in",
+            "edgeId": "反"
+          },
+          {
+            "id": "hport:[\"container\",\"P\",\"out\",\"cd\"]",
+            "ownerKind": "container",
+            "ownerId": "P",
+            "direction": "out",
+            "edgeId": "cd"
+          },
+          {
+            "id": "hport:[\"container\",\"P\",\"out\",\"🛠\"]",
+            "ownerKind": "container",
+            "ownerId": "P",
+            "direction": "out",
+            "edgeId": "🛠"
+          },
+          {
+            "id": "hport:[\"container\",\"P\",\"out\",\"\"]",
+            "ownerKind": "container",
+            "ownerId": "P",
+            "direction": "out",
+            "edgeId": ""
+          },
+          {
+            "id": "hport:[\"container\",\"R\",\"in\",\"cd\"]",
+            "ownerKind": "container",
+            "ownerId": "R",
+            "direction": "in",
+            "edgeId": "cd"
+          }
+        ],
+        "materialLinks": [
+          {
+            "edgeId": "bc",
+            "from": {
+              "kind": "entity",
+              "entityId": "b"
+            },
+            "to": {
+              "kind": "port",
+              "portId": "hport:[\"container\",\"P\",\"in\",\"bc\"]"
+            }
+          },
+          {
+            "edgeId": "cd",
+            "from": {
+              "kind": "port",
+              "portId": "hport:[\"container\",\"P\",\"out\",\"cd\"]"
+            },
+            "to": {
+              "kind": "port",
+              "portId": "hport:[\"container\",\"R\",\"in\",\"cd\"]"
+            }
+          },
+          {
+            "edgeId": "反",
+            "from": {
+              "kind": "entity",
+              "entityId": "wh"
+            },
+            "to": {
+              "kind": "port",
+              "portId": "hport:[\"container\",\"P\",\"in\",\"反\"]"
+            }
+          },
+          {
+            "edgeId": "🛠",
+            "from": {
+              "kind": "port",
+              "portId": "hport:[\"container\",\"P\",\"out\",\"🛠\"]"
+            },
+            "to": {
+              "kind": "entity",
+              "entityId": "b"
+            }
+          },
+          {
+            "edgeId": "",
+            "from": {
+              "kind": "port",
+              "portId": "hport:[\"container\",\"P\",\"out\",\"\"]"
+            },
+            "to": {
+              "kind": "entity",
+              "entityId": "b"
+            }
+          }
+        ],
+        "stepDependencies": [],
+        "edgeCoverage": [
+          {
+            "edgeId": "bc",
+            "visibility": "visible"
+          },
+          {
+            "edgeId": "ca",
+            "visibility": "internal"
+          },
+          {
+            "edgeId": "cd",
+            "visibility": "visible"
+          },
+          {
+            "edgeId": "ref-a",
+            "visibility": "navigation"
+          },
+          {
+            "edgeId": "反",
+            "visibility": "visible"
+          },
+          {
+            "edgeId": "🛠",
+            "visibility": "visible"
+          },
+          {
+            "edgeId": "",
+            "visibility": "visible"
+          }
+        ],
+        "diagnostics": [
+          {
+            "code": "HIERARCHY_INVALID_STRUCTURE",
+            "fieldPath": "focus",
+            "messageRu": "Некорректный формат выбранного уровня иерархии.",
+            "entityIds": []
+          }
+        ]
+      }
+    },
+    {
+      "focus": {
+        "kind": "container",
+        "containerId": "P"
+      },
+      "patch": {},
+      "expected": {
+        "isValid": true,
+        "focus": {
+          "kind": "container",
+          "containerId": "P"
+        },
+        "entities": [
+          {
+            "id": "C",
+            "kind": "container"
+          }
+        ],
+        "ports": [
+          {
+            "id": "hport:[\"container\",\"C\",\"in\",\"bc\"]",
+            "ownerKind": "container",
+            "ownerId": "C",
+            "direction": "in",
+            "edgeId": "bc"
+          },
+          {
+            "id": "hport:[\"container\",\"C\",\"in\",\"反\"]",
+            "ownerKind": "container",
+            "ownerId": "C",
+            "direction": "in",
+            "edgeId": "反"
+          },
+          {
+            "id": "hport:[\"container\",\"C\",\"out\",\"cd\"]",
+            "ownerKind": "container",
+            "ownerId": "C",
+            "direction": "out",
+            "edgeId": "cd"
+          },
+          {
+            "id": "hport:[\"container\",\"C\",\"out\",\"🛠\"]",
+            "ownerKind": "container",
+            "ownerId": "C",
+            "direction": "out",
+            "edgeId": "🛠"
+          },
+          {
+            "id": "hport:[\"container\",\"C\",\"out\",\"\"]",
+            "ownerKind": "container",
+            "ownerId": "C",
+            "direction": "out",
+            "edgeId": ""
+          },
+          {
+            "id": "hport:[\"container\",\"P\",\"in\",\"bc\"]",
+            "ownerKind": "container",
+            "ownerId": "P",
+            "direction": "in",
+            "edgeId": "bc"
+          },
+          {
+            "id": "hport:[\"container\",\"P\",\"in\",\"反\"]",
+            "ownerKind": "container",
+            "ownerId": "P",
+            "direction": "in",
+            "edgeId": "反"
+          },
+          {
+            "id": "hport:[\"container\",\"P\",\"out\",\"cd\"]",
+            "ownerKind": "container",
+            "ownerId": "P",
+            "direction": "out",
+            "edgeId": "cd"
+          },
+          {
+            "id": "hport:[\"container\",\"P\",\"out\",\"🛠\"]",
+            "ownerKind": "container",
+            "ownerId": "P",
+            "direction": "out",
+            "edgeId": "🛠"
+          },
+          {
+            "id": "hport:[\"container\",\"P\",\"out\",\"\"]",
+            "ownerKind": "container",
+            "ownerId": "P",
+            "direction": "out",
+            "edgeId": ""
+          }
+        ],
+        "materialLinks": [
+          {
+            "edgeId": "bc",
+            "from": {
+              "kind": "port",
+              "portId": "hport:[\"container\",\"P\",\"in\",\"bc\"]"
+            },
+            "to": {
+              "kind": "port",
+              "portId": "hport:[\"container\",\"C\",\"in\",\"bc\"]"
+            }
+          },
+          {
+            "edgeId": "cd",
+            "from": {
+              "kind": "port",
+              "portId": "hport:[\"container\",\"C\",\"out\",\"cd\"]"
+            },
+            "to": {
+              "kind": "port",
+              "portId": "hport:[\"container\",\"P\",\"out\",\"cd\"]"
+            }
+          },
+          {
+            "edgeId": "反",
+            "from": {
+              "kind": "port",
+              "portId": "hport:[\"container\",\"P\",\"in\",\"反\"]"
+            },
+            "to": {
+              "kind": "port",
+              "portId": "hport:[\"container\",\"C\",\"in\",\"反\"]"
+            }
+          },
+          {
+            "edgeId": "🛠",
+            "from": {
+              "kind": "port",
+              "portId": "hport:[\"container\",\"C\",\"out\",\"🛠\"]"
+            },
+            "to": {
+              "kind": "port",
+              "portId": "hport:[\"container\",\"P\",\"out\",\"🛠\"]"
+            }
+          },
+          {
+            "edgeId": "",
+            "from": {
+              "kind": "port",
+              "portId": "hport:[\"container\",\"C\",\"out\",\"\"]"
+            },
+            "to": {
+              "kind": "port",
+              "portId": "hport:[\"container\",\"P\",\"out\",\"\"]"
+            }
+          }
+        ],
+        "stepDependencies": [],
+        "edgeCoverage": [
+          {
+            "edgeId": "bc",
+            "visibility": "visible"
+          },
+          {
+            "edgeId": "ca",
+            "visibility": "internal"
+          },
+          {
+            "edgeId": "cd",
+            "visibility": "visible"
+          },
+          {
+            "edgeId": "ref-a",
+            "visibility": "navigation"
+          },
+          {
+            "edgeId": "反",
+            "visibility": "visible"
+          },
+          {
+            "edgeId": "🛠",
+            "visibility": "visible"
+          },
+          {
+            "edgeId": "",
+            "visibility": "visible"
+          }
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "focus": {
+        "kind": "container",
+        "containerId": "C"
+      },
+      "patch": {},
+      "expected": {
+        "isValid": true,
+        "focus": {
+          "kind": "container",
+          "containerId": "C"
+        },
+        "entities": [
+          {
+            "id": "D",
+            "kind": "container"
+          }
+        ],
+        "ports": [
+          {
+            "id": "hport:[\"container\",\"C\",\"in\",\"bc\"]",
+            "ownerKind": "container",
+            "ownerId": "C",
+            "direction": "in",
+            "edgeId": "bc"
+          },
+          {
+            "id": "hport:[\"container\",\"C\",\"in\",\"反\"]",
+            "ownerKind": "container",
+            "ownerId": "C",
+            "direction": "in",
+            "edgeId": "反"
+          },
+          {
+            "id": "hport:[\"container\",\"C\",\"out\",\"cd\"]",
+            "ownerKind": "container",
+            "ownerId": "C",
+            "direction": "out",
+            "edgeId": "cd"
+          },
+          {
+            "id": "hport:[\"container\",\"C\",\"out\",\"🛠\"]",
+            "ownerKind": "container",
+            "ownerId": "C",
+            "direction": "out",
+            "edgeId": "🛠"
+          },
+          {
+            "id": "hport:[\"container\",\"C\",\"out\",\"\"]",
+            "ownerKind": "container",
+            "ownerId": "C",
+            "direction": "out",
+            "edgeId": ""
+          },
+          {
+            "id": "hport:[\"container\",\"D\",\"in\",\"bc\"]",
+            "ownerKind": "container",
+            "ownerId": "D",
+            "direction": "in",
+            "edgeId": "bc"
+          },
+          {
+            "id": "hport:[\"container\",\"D\",\"in\",\"反\"]",
+            "ownerKind": "container",
+            "ownerId": "D",
+            "direction": "in",
+            "edgeId": "反"
+          },
+          {
+            "id": "hport:[\"container\",\"D\",\"out\",\"cd\"]",
+            "ownerKind": "container",
+            "ownerId": "D",
+            "direction": "out",
+            "edgeId": "cd"
+          },
+          {
+            "id": "hport:[\"container\",\"D\",\"out\",\"🛠\"]",
+            "ownerKind": "container",
+            "ownerId": "D",
+            "direction": "out",
+            "edgeId": "🛠"
+          },
+          {
+            "id": "hport:[\"container\",\"D\",\"out\",\"\"]",
+            "ownerKind": "container",
+            "ownerId": "D",
+            "direction": "out",
+            "edgeId": ""
+          }
+        ],
+        "materialLinks": [
+          {
+            "edgeId": "bc",
+            "from": {
+              "kind": "port",
+              "portId": "hport:[\"container\",\"C\",\"in\",\"bc\"]"
+            },
+            "to": {
+              "kind": "port",
+              "portId": "hport:[\"container\",\"D\",\"in\",\"bc\"]"
+            }
+          },
+          {
+            "edgeId": "cd",
+            "from": {
+              "kind": "port",
+              "portId": "hport:[\"container\",\"D\",\"out\",\"cd\"]"
+            },
+            "to": {
+              "kind": "port",
+              "portId": "hport:[\"container\",\"C\",\"out\",\"cd\"]"
+            }
+          },
+          {
+            "edgeId": "反",
+            "from": {
+              "kind": "port",
+              "portId": "hport:[\"container\",\"C\",\"in\",\"反\"]"
+            },
+            "to": {
+              "kind": "port",
+              "portId": "hport:[\"container\",\"D\",\"in\",\"反\"]"
+            }
+          },
+          {
+            "edgeId": "🛠",
+            "from": {
+              "kind": "port",
+              "portId": "hport:[\"container\",\"D\",\"out\",\"🛠\"]"
+            },
+            "to": {
+              "kind": "port",
+              "portId": "hport:[\"container\",\"C\",\"out\",\"🛠\"]"
+            }
+          },
+          {
+            "edgeId": "",
+            "from": {
+              "kind": "port",
+              "portId": "hport:[\"container\",\"D\",\"out\",\"\"]"
+            },
+            "to": {
+              "kind": "port",
+              "portId": "hport:[\"container\",\"C\",\"out\",\"\"]"
+            }
+          }
+        ],
+        "stepDependencies": [],
+        "edgeCoverage": [
+          {
+            "edgeId": "bc",
+            "visibility": "visible"
+          },
+          {
+            "edgeId": "ca",
+            "visibility": "internal"
+          },
+          {
+            "edgeId": "cd",
+            "visibility": "visible"
+          },
+          {
+            "edgeId": "ref-a",
+            "visibility": "navigation"
+          },
+          {
+            "edgeId": "反",
+            "visibility": "visible"
+          },
+          {
+            "edgeId": "🛠",
+            "visibility": "visible"
+          },
+          {
+            "edgeId": "",
+            "visibility": "visible"
+          }
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "focus": {
+        "kind": "container",
+        "containerId": "D"
+      },
+      "patch": {},
+      "expected": {
+        "isValid": true,
+        "focus": {
+          "kind": "container",
+          "containerId": "D"
+        },
+        "entities": [
+          {
+            "id": "a",
+            "kind": "entity"
+          },
+          {
+            "id": "c",
+            "kind": "entity"
+          }
+        ],
+        "ports": [
+          {
+            "id": "hport:[\"container\",\"D\",\"in\",\"bc\"]",
+            "ownerKind": "container",
+            "ownerId": "D",
+            "direction": "in",
+            "edgeId": "bc"
+          },
+          {
+            "id": "hport:[\"container\",\"D\",\"in\",\"反\"]",
+            "ownerKind": "container",
+            "ownerId": "D",
+            "direction": "in",
+            "edgeId": "反"
+          },
+          {
+            "id": "hport:[\"container\",\"D\",\"out\",\"cd\"]",
+            "ownerKind": "container",
+            "ownerId": "D",
+            "direction": "out",
+            "edgeId": "cd"
+          },
+          {
+            "id": "hport:[\"container\",\"D\",\"out\",\"🛠\"]",
+            "ownerKind": "container",
+            "ownerId": "D",
+            "direction": "out",
+            "edgeId": "🛠"
+          },
+          {
+            "id": "hport:[\"container\",\"D\",\"out\",\"\"]",
+            "ownerKind": "container",
+            "ownerId": "D",
+            "direction": "out",
+            "edgeId": ""
+          }
+        ],
+        "materialLinks": [
+          {
+            "edgeId": "bc",
+            "from": {
+              "kind": "port",
+              "portId": "hport:[\"container\",\"D\",\"in\",\"bc\"]"
+            },
+            "to": {
+              "kind": "entity",
+              "entityId": "c"
+            }
+          },
+          {
+            "edgeId": "ca",
+            "from": {
+              "kind": "entity",
+              "entityId": "c"
+            },
+            "to": {
+              "kind": "entity",
+              "entityId": "a"
+            }
+          },
+          {
+            "edgeId": "cd",
+            "from": {
+              "kind": "entity",
+              "entityId": "c"
+            },
+            "to": {
+              "kind": "port",
+              "portId": "hport:[\"container\",\"D\",\"out\",\"cd\"]"
+            }
+          },
+          {
+            "edgeId": "反",
+            "from": {
+              "kind": "port",
+              "portId": "hport:[\"container\",\"D\",\"in\",\"反\"]"
+            },
+            "to": {
+              "kind": "entity",
+              "entityId": "a"
+            }
+          },
+          {
+            "edgeId": "🛠",
+            "from": {
+              "kind": "entity",
+              "entityId": "a"
+            },
+            "to": {
+              "kind": "port",
+              "portId": "hport:[\"container\",\"D\",\"out\",\"🛠\"]"
+            }
+          },
+          {
+            "edgeId": "",
+            "from": {
+              "kind": "entity",
+              "entityId": "a"
+            },
+            "to": {
+              "kind": "port",
+              "portId": "hport:[\"container\",\"D\",\"out\",\"\"]"
+            }
+          }
+        ],
+        "stepDependencies": [],
+        "edgeCoverage": [
+          {
+            "edgeId": "bc",
+            "visibility": "visible"
+          },
+          {
+            "edgeId": "ca",
+            "visibility": "visible"
+          },
+          {
+            "edgeId": "cd",
+            "visibility": "visible"
+          },
+          {
+            "edgeId": "ref-a",
+            "visibility": "navigation"
+          },
+          {
+            "edgeId": "反",
+            "visibility": "visible"
+          },
+          {
+            "edgeId": "🛠",
+            "visibility": "visible"
+          },
+          {
+            "edgeId": "",
+            "visibility": "visible"
+          }
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "focus": {
+        "kind": "container",
+        "containerId": "missing"
+      },
+      "patch": {},
+      "expected": {
+        "isValid": false,
+        "focus": {
+          "kind": "sheet"
+        },
+        "entities": [
+          {
+            "id": "P",
+            "kind": "container"
+          },
+          {
+            "id": "R",
+            "kind": "container"
+          },
+          {
+            "id": "b",
+            "kind": "entity"
+          },
+          {
+            "id": "ref",
+            "kind": "entity"
+          },
+          {
+            "id": "wh",
+            "kind": "entity"
+          }
+        ],
+        "ports": [
+          {
+            "id": "hport:[\"container\",\"P\",\"in\",\"bc\"]",
+            "ownerKind": "container",
+            "ownerId": "P",
+            "direction": "in",
+            "edgeId": "bc"
+          },
+          {
+            "id": "hport:[\"container\",\"P\",\"in\",\"反\"]",
+            "ownerKind": "container",
+            "ownerId": "P",
+            "direction": "in",
+            "edgeId": "反"
+          },
+          {
+            "id": "hport:[\"container\",\"P\",\"out\",\"cd\"]",
+            "ownerKind": "container",
+            "ownerId": "P",
+            "direction": "out",
+            "edgeId": "cd"
+          },
+          {
+            "id": "hport:[\"container\",\"P\",\"out\",\"🛠\"]",
+            "ownerKind": "container",
+            "ownerId": "P",
+            "direction": "out",
+            "edgeId": "🛠"
+          },
+          {
+            "id": "hport:[\"container\",\"P\",\"out\",\"\"]",
+            "ownerKind": "container",
+            "ownerId": "P",
+            "direction": "out",
+            "edgeId": ""
+          },
+          {
+            "id": "hport:[\"container\",\"R\",\"in\",\"cd\"]",
+            "ownerKind": "container",
+            "ownerId": "R",
+            "direction": "in",
+            "edgeId": "cd"
+          }
+        ],
+        "materialLinks": [
+          {
+            "edgeId": "bc",
+            "from": {
+              "kind": "entity",
+              "entityId": "b"
+            },
+            "to": {
+              "kind": "port",
+              "portId": "hport:[\"container\",\"P\",\"in\",\"bc\"]"
+            }
+          },
+          {
+            "edgeId": "cd",
+            "from": {
+              "kind": "port",
+              "portId": "hport:[\"container\",\"P\",\"out\",\"cd\"]"
+            },
+            "to": {
+              "kind": "port",
+              "portId": "hport:[\"container\",\"R\",\"in\",\"cd\"]"
+            }
+          },
+          {
+            "edgeId": "反",
+            "from": {
+              "kind": "entity",
+              "entityId": "wh"
+            },
+            "to": {
+              "kind": "port",
+              "portId": "hport:[\"container\",\"P\",\"in\",\"反\"]"
+            }
+          },
+          {
+            "edgeId": "🛠",
+            "from": {
+              "kind": "port",
+              "portId": "hport:[\"container\",\"P\",\"out\",\"🛠\"]"
+            },
+            "to": {
+              "kind": "entity",
+              "entityId": "b"
+            }
+          },
+          {
+            "edgeId": "",
+            "from": {
+              "kind": "port",
+              "portId": "hport:[\"container\",\"P\",\"out\",\"\"]"
+            },
+            "to": {
+              "kind": "entity",
+              "entityId": "b"
+            }
+          }
+        ],
+        "stepDependencies": [],
+        "edgeCoverage": [
+          {
+            "edgeId": "bc",
+            "visibility": "visible"
+          },
+          {
+            "edgeId": "ca",
+            "visibility": "internal"
+          },
+          {
+            "edgeId": "cd",
+            "visibility": "visible"
+          },
+          {
+            "edgeId": "ref-a",
+            "visibility": "navigation"
+          },
+          {
+            "edgeId": "反",
+            "visibility": "visible"
+          },
+          {
+            "edgeId": "🛠",
+            "visibility": "visible"
+          },
+          {
+            "edgeId": "",
+            "visibility": "visible"
+          }
+        ],
+        "diagnostics": [
+          {
+            "code": "HIERARCHY_DANGLING_REFERENCE",
+            "fieldPath": "focus.containerId",
+            "messageRu": "Выбранный контейнер не найден.",
+            "entityIds": [
+              "missing"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "focus": {
+        "kind": "group",
+        "groupId": "a"
+      },
+      "patch": {
+        "hierarchy": null
+      },
+      "expected": {
+        "isValid": false,
+        "focus": {
+          "kind": "sheet"
+        },
+        "entities": [
+          {
+            "id": "a",
+            "kind": "entity"
+          },
+          {
+            "id": "b",
+            "kind": "entity"
+          },
+          {
+            "id": "c",
+            "kind": "entity"
+          },
+          {
+            "id": "d",
+            "kind": "entity"
+          },
+          {
+            "id": "ref",
+            "kind": "entity"
+          },
+          {
+            "id": "wh",
+            "kind": "entity"
+          }
+        ],
+        "ports": [],
+        "materialLinks": [
+          {
+            "edgeId": "bc",
+            "from": {
+              "kind": "entity",
+              "entityId": "b"
+            },
+            "to": {
+              "kind": "entity",
+              "entityId": "c"
+            }
+          },
+          {
+            "edgeId": "ca",
+            "from": {
+              "kind": "entity",
+              "entityId": "c"
+            },
+            "to": {
+              "kind": "entity",
+              "entityId": "a"
+            }
+          },
+          {
+            "edgeId": "cd",
+            "from": {
+              "kind": "entity",
+              "entityId": "c"
+            },
+            "to": {
+              "kind": "entity",
+              "entityId": "d"
+            }
+          },
+          {
+            "edgeId": "反",
+            "from": {
+              "kind": "entity",
+              "entityId": "wh"
+            },
+            "to": {
+              "kind": "entity",
+              "entityId": "a"
+            }
+          },
+          {
+            "edgeId": "🛠",
+            "from": {
+              "kind": "entity",
+              "entityId": "a"
+            },
+            "to": {
+              "kind": "entity",
+              "entityId": "b"
+            }
+          },
+          {
+            "edgeId": "",
+            "from": {
+              "kind": "entity",
+              "entityId": "a"
+            },
+            "to": {
+              "kind": "entity",
+              "entityId": "b"
+            }
+          }
+        ],
+        "stepDependencies": [],
+        "edgeCoverage": [
+          {
+            "edgeId": "bc",
+            "visibility": "visible"
+          },
+          {
+            "edgeId": "ca",
+            "visibility": "visible"
+          },
+          {
+            "edgeId": "cd",
+            "visibility": "visible"
+          },
+          {
+            "edgeId": "ref-a",
+            "visibility": "navigation"
+          },
+          {
+            "edgeId": "反",
+            "visibility": "visible"
+          },
+          {
+            "edgeId": "🛠",
+            "visibility": "visible"
+          },
+          {
+            "edgeId": "",
+            "visibility": "visible"
+          }
+        ],
+        "diagnostics": [
+          {
+            "code": "HIERARCHY_INVALID_STRUCTURE",
+            "fieldPath": "hierarchy",
+            "messageRu": "Иерархия должна быть объектом.",
+            "entityIds": []
+          }
+        ]
+      }
+    },
+    {
+      "focus": {
+        "kind": "group",
+        "groupId": "a"
+      },
+      "patch": {
+        "nodes": [
+          {
+            "id": "s1",
+            "kind": "step",
+            "stepNo": 1,
+            "stationGroupId": "a"
+          },
+          {
+            "id": "s2",
+            "kind": "step",
+            "stepNo": 2,
+            "stationGroupId": "a",
+            "dependsOnStepIds": [
+              "s1",
+              1,
+              "unknown"
+            ]
+          },
+          {
+            "id": "s3",
+            "kind": "step",
+            "stepNo": 3,
+            "stationGroupId": "a",
+            "dependsOnStepIds": false
+          },
+          {
+            "id": "s4",
+            "kind": "step",
+            "stepNo": 4,
+            "stationGroupId": "a",
+            "dependsOnStepIds": null
+          }
+        ]
+      },
+      "expected": {
+        "isValid": false,
+        "focus": {
+          "kind": "group",
+          "groupId": "a"
+        },
+        "entities": [
+          {
+            "id": "s1",
+            "kind": "step"
+          },
+          {
+            "id": "s2",
+            "kind": "step"
+          },
+          {
+            "id": "s3",
+            "kind": "step"
+          },
+          {
+            "id": "s4",
+            "kind": "step"
+          }
+        ],
+        "ports": [
+          {
+            "id": "hport:[\"group\",\"a\",\"in\",\"ca\"]",
+            "ownerKind": "group",
+            "ownerId": "a",
+            "direction": "in",
+            "edgeId": "ca"
+          },
+          {
+            "id": "hport:[\"group\",\"a\",\"out\",\"🛠\"]",
+            "ownerKind": "group",
+            "ownerId": "a",
+            "direction": "out",
+            "edgeId": "🛠"
+          },
+          {
+            "id": "hport:[\"group\",\"a\",\"out\",\"\"]",
+            "ownerKind": "group",
+            "ownerId": "a",
+            "direction": "out",
+            "edgeId": ""
+          }
+        ],
+        "materialLinks": [],
+        "stepDependencies": [
+          {
+            "id": "hdep:[\"a\",\"s1\",\"s2\"]",
+            "fromStepId": "s1",
+            "toStepId": "s2",
+            "source": "explicit"
+          },
+          {
+            "id": "hdep:[\"a\",\"s3\",\"s4\"]",
+            "fromStepId": "s3",
+            "toStepId": "s4",
+            "source": "implicit"
+          }
+        ],
+        "edgeCoverage": [
+          {
+            "edgeId": "bc",
+            "visibility": "outside"
+          },
+          {
+            "edgeId": "ca",
+            "visibility": "visible"
+          },
+          {
+            "edgeId": "cd",
+            "visibility": "outside"
+          },
+          {
+            "edgeId": "ref-a",
+            "visibility": "invalid"
+          },
+          {
+            "edgeId": "反",
+            "visibility": "invalid"
+          },
+          {
+            "edgeId": "🛠",
+            "visibility": "visible"
+          },
+          {
+            "edgeId": "",
+            "visibility": "visible"
+          }
+        ],
+        "diagnostics": [
+          {
+            "code": "HIERARCHY_DANGLING_REFERENCE",
+            "fieldPath": "edges[6].from",
+            "entityIds": [
+              "ref-a",
+              "ref"
+            ],
+            "messageRu": "Конец связи не найден на листе."
+          },
+          {
+            "code": "HIERARCHY_DANGLING_REFERENCE",
+            "fieldPath": "edges[0].from",
+            "entityIds": [
+              "反",
+              "wh"
+            ],
+            "messageRu": "Конец связи не найден на листе."
+          },
+          {
+            "code": "HIERARCHY_INVALID_STRUCTURE",
+            "fieldPath": "nodes[1].dependsOnStepIds[1]",
+            "messageRu": "Идентификатор зависимости действия должен быть строкой.",
+            "entityIds": [
+              "s2",
+              "a"
+            ]
+          },
+          {
+            "code": "HIERARCHY_DANGLING_REFERENCE",
+            "messageRu": "Зависимость должна ссылаться на действие внутри того же рабочего места.",
+            "fieldPath": "nodes[1].dependsOnStepIds[2]",
+            "entityIds": [
+              "s2",
+              "unknown",
+              "a"
+            ]
+          },
+          {
+            "code": "HIERARCHY_INVALID_STRUCTURE",
+            "fieldPath": "nodes[2].dependsOnStepIds",
+            "messageRu": "Зависимости действия должны быть массивом идентификаторов.",
+            "entityIds": [
+              "s3",
+              "a"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "focus": {
+        "kind": "group",
+        "groupId": "a"
+      },
+      "patch": {
+        "edges": [
+          {
+            "id": "x",
+            "from": "ref",
+            "to": "missing"
+          },
+          {
+            "id": "z",
+            "from": "wh",
+            "to": "s1"
+          },
+          {
+            "id": "y",
+            "from": "a",
+            "to": "a"
+          }
+        ]
+      },
+      "expected": {
+        "isValid": false,
+        "focus": {
+          "kind": "group",
+          "groupId": "a"
+        },
+        "entities": [
+          {
+            "id": "s1",
+            "kind": "step"
+          },
+          {
+            "id": "s2",
+            "kind": "step"
+          },
+          {
+            "id": "s3",
+            "kind": "step"
+          },
+          {
+            "id": "s4",
+            "kind": "step"
+          }
+        ],
+        "ports": [],
+        "materialLinks": [],
+        "stepDependencies": [
+          {
+            "id": "hdep:[\"a\",\"s1\",\"s2\"]",
+            "fromStepId": "s1",
+            "toStepId": "s2",
+            "source": "implicit"
+          },
+          {
+            "id": "hdep:[\"a\",\"s1\",\"s4\"]",
+            "fromStepId": "s1",
+            "toStepId": "s4",
+            "source": "explicit"
+          },
+          {
+            "id": "hdep:[\"a\",\"s2\",\"s4\"]",
+            "fromStepId": "s2",
+            "toStepId": "s4",
+            "source": "explicit"
+          }
+        ],
+        "edgeCoverage": [
+          {
+            "edgeId": "x",
+            "visibility": "invalid"
+          },
+          {
+            "edgeId": "y",
+            "visibility": "internal"
+          },
+          {
+            "edgeId": "z",
+            "visibility": "invalid"
+          }
+        ],
+        "diagnostics": [
+          {
+            "code": "HIERARCHY_DANGLING_REFERENCE",
+            "fieldPath": "edges[0].to",
+            "entityIds": [
+              "x",
+              "missing"
+            ],
+            "messageRu": "Конец связи не найден на листе."
+          },
+          {
+            "code": "HIERARCHY_INVALID_STRUCTURE",
+            "fieldPath": "edges[1].to",
+            "entityIds": [
+              "z",
+              "s1"
+            ],
+            "messageRu": "Материальная связь не может указывать на вложенное действие."
+          }
+        ]
+      }
+    }
+  ],
+  "commands": [
+    {
+      "intent": {
+        "kind": "replace_membership",
+        "containerId": "R",
+        "memberEntityIds": [
+          "d",
+          "c",
+          "a"
+        ]
+      },
+      "patch": {},
+      "expected": {
+        "status": "confirmation_required",
+        "plan": {
+          "patch": {
+            "kind": "set",
+            "hierarchy": {
+              "containers": [
+                {
+                  "id": "R",
+                  "title": "R",
+                  "memberEntityIds": [
+                    "d",
+                    "a",
+                    "c"
+                  ],
+                  "parentContainerId": null
+                }
+              ]
+            }
+          },
+          "dissolveIds": [
+            "D",
+            "C",
+            "P"
+          ],
+          "membershipDelta": [
+            {
+              "entityId": "a",
+              "fromContainerId": "D",
+              "toContainerId": "R"
+            },
+            {
+              "entityId": "c",
+              "fromContainerId": "D",
+              "toContainerId": "R"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "intent": {
+        "kind": "replace_membership",
+        "containerId": "R",
+        "memberEntityIds": [
+          "d",
+          "c",
+          "a"
+        ]
+      },
+      "confirmed": [],
+      "patch": {},
+      "expected": {
+        "status": "rejected",
+        "reason": "confirmation",
+        "diagnostics": [
+          {
+            "code": "HIERARCHY_INVALID_STRUCTURE",
+            "fieldPath": "confirmedDissolveIds",
+            "messageRu": "Подтвердите точный полный набор расформировываемых контейнеров.",
+            "entityIds": [
+              "D",
+              "C",
+              "P"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "intent": {
+        "kind": "replace_membership",
+        "containerId": "R",
+        "memberEntityIds": [
+          "d",
+          "c",
+          "a"
+        ]
+      },
+      "confirmed": [
+        "P",
+        "D",
+        "C"
+      ],
+      "patch": {},
+      "expected": {
+        "status": "ready",
+        "plan": {
+          "patch": {
+            "kind": "set",
+            "hierarchy": {
+              "containers": [
+                {
+                  "id": "R",
+                  "title": "R",
+                  "memberEntityIds": [
+                    "d",
+                    "a",
+                    "c"
+                  ],
+                  "parentContainerId": null
+                }
+              ]
+            }
+          },
+          "dissolveIds": [
+            "D",
+            "C",
+            "P"
+          ],
+          "membershipDelta": [
+            {
+              "entityId": "a",
+              "fromContainerId": "D",
+              "toContainerId": "R"
+            },
+            {
+              "entityId": "c",
+              "fromContainerId": "D",
+              "toContainerId": "R"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "intent": {
+        "kind": "replace_membership",
+        "containerId": "R",
+        "memberEntityIds": [
+          "d",
+          "c",
+          "a"
+        ]
+      },
+      "confirmed": [
+        "C",
+        "D"
+      ],
+      "patch": {},
+      "expected": {
+        "status": "rejected",
+        "reason": "confirmation",
+        "diagnostics": [
+          {
+            "code": "HIERARCHY_INVALID_STRUCTURE",
+            "fieldPath": "confirmedDissolveIds",
+            "messageRu": "Подтвердите точный полный набор расформировываемых контейнеров.",
+            "entityIds": [
+              "D",
+              "C",
+              "P"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "intent": {
+        "kind": "replace_membership",
+        "containerId": "R",
+        "memberEntityIds": [
+          "d",
+          "c",
+          "a"
+        ]
+      },
+      "confirmed": [
+        "P",
+        "P"
+      ],
+      "patch": {},
+      "expected": {
+        "status": "rejected",
+        "reason": "confirmation",
+        "diagnostics": [
+          {
+            "code": "HIERARCHY_INVALID_STRUCTURE",
+            "fieldPath": "confirmedDissolveIds[1]",
+            "messageRu": "Идентификатор подтверждения повторяется.",
+            "entityIds": [
+              "P"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "intent": {
+        "kind": "replace_membership",
+        "containerId": "R",
+        "memberEntityIds": [
+          "d",
+          "c",
+          "a"
+        ]
+      },
+      "confirmed": null,
+      "patch": {},
+      "expected": {
+        "status": "rejected",
+        "reason": "confirmation",
+        "diagnostics": [
+          {
+            "code": "HIERARCHY_INVALID_STRUCTURE",
+            "fieldPath": "confirmedDissolveIds",
+            "messageRu": "Подтверждение расформирования должно быть массивом идентификаторов.",
+            "entityIds": []
+          }
+        ]
+      }
+    },
+    {
+      "intent": {
+        "kind": "replace_membership",
+        "containerId": "R",
+        "memberEntityIds": [
+          "d",
+          "c",
+          "a"
+        ]
+      },
+      "confirmed": [
+        1
+      ],
+      "patch": {},
+      "expected": {
+        "status": "rejected",
+        "reason": "confirmation",
+        "diagnostics": [
+          {
+            "code": "HIERARCHY_INVALID_STRUCTURE",
+            "fieldPath": "confirmedDissolveIds[0]",
+            "messageRu": "Идентификатор подтверждаемого контейнера должен быть строкой.",
+            "entityIds": []
+          }
+        ]
+      }
+    },
+    {
+      "intent": {
+        "kind": "replace_membership",
+        "containerId": "D",
+        "memberEntityIds": [
+          "c",
+          "a"
+        ]
+      },
+      "patch": {},
+      "expected": {
+        "status": "noop"
+      }
+    },
+    {
+      "intent": {
+        "kind": "replace_membership",
+        "containerId": "D",
+        "memberEntityIds": [
+          "a",
+          "a"
+        ]
+      },
+      "patch": {},
+      "expected": {
+        "status": "rejected",
+        "reason": "intent",
+        "diagnostics": [
+          {
+            "code": "HIERARCHY_DUPLICATE_MEMBERSHIP",
+            "fieldPath": "intent.memberEntityIds[1]",
+            "messageRu": "Участник повторяется в составе контейнера.",
+            "entityIds": [
+              "a"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "intent": {
+        "kind": "replace_membership",
+        "containerId": "D",
+        "memberEntityIds": [
+          "d",
+          "ref"
+        ]
+      },
+      "patch": {},
+      "expected": {
+        "status": "rejected",
+        "reason": "intent",
+        "diagnostics": [
+          {
+            "code": "HIERARCHY_INVALID_STRUCTURE",
+            "fieldPath": "hierarchy.containers[2].memberEntityIds[1]",
+            "messageRu": "Этот вид сущности не может входить в состав контейнера.",
+            "entityIds": [
+              "D",
+              "ref"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "intent": {
+        "kind": "replace_membership",
+        "containerId": "D",
+        "memberEntityIds": [
+          "unknown"
+        ]
+      },
+      "patch": {},
+      "expected": {
+        "status": "rejected",
+        "reason": "intent",
+        "diagnostics": [
+          {
+            "code": "HIERARCHY_DANGLING_REFERENCE",
+            "fieldPath": "hierarchy.containers[2].memberEntityIds[0]",
+            "messageRu": "Участник контейнера не найден.",
+            "entityIds": [
+              "D",
+              "unknown"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "intent": {
+        "kind": "replace_membership",
+        "containerId": "D",
+        "memberEntityIds": [
+          null
+        ]
+      },
+      "patch": {},
+      "expected": {
+        "status": "rejected",
+        "reason": "intent",
+        "diagnostics": [
+          {
+            "code": "HIERARCHY_INVALID_STRUCTURE",
+            "fieldPath": "intent.memberEntityIds[0]",
+            "messageRu": "Идентификатор участника должен содержать от 1 до 64 значимых символов.",
+            "entityIds": []
+          }
+        ]
+      }
+    },
+    {
+      "intent": {
+        "kind": "replace_membership",
+        "containerId": "D",
+        "memberEntityIds": []
+      },
+      "patch": {},
+      "expected": {
+        "status": "confirmation_required",
+        "plan": {
+          "patch": {
+            "kind": "set",
+            "hierarchy": {
+              "containers": [
+                {
+                  "id": "R",
+                  "title": "R",
+                  "memberEntityIds": [
+                    "d"
+                  ],
+                  "parentContainerId": null
+                }
+              ]
+            }
+          },
+          "dissolveIds": [
+            "D",
+            "C",
+            "P"
+          ],
+          "membershipDelta": [
+            {
+              "entityId": "a",
+              "fromContainerId": "D",
+              "toContainerId": null
+            },
+            {
+              "entityId": "c",
+              "fromContainerId": "D",
+              "toContainerId": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "intent": {
+        "kind": "replace_membership",
+        "containerId": "D",
+        "memberEntityIds": true
+      },
+      "patch": {},
+      "expected": {
+        "status": "rejected",
+        "reason": "intent",
+        "diagnostics": [
+          {
+            "code": "HIERARCHY_INVALID_STRUCTURE",
+            "fieldPath": "intent.memberEntityIds",
+            "messageRu": "Состав контейнера должен быть массивом идентификаторов.",
+            "entityIds": []
+          }
+        ]
+      }
+    },
+    {
+      "intent": {
+        "kind": "reparent",
+        "containerId": "C",
+        "parentContainerId": "C"
+      },
+      "patch": {},
+      "expected": {
+        "status": "rejected",
+        "reason": "intent",
+        "diagnostics": [
+          {
+            "code": "HIERARCHY_PARENT_CYCLE",
+            "fieldPath": "intent.parentContainerId",
+            "messageRu": "Контейнер не может быть собственным родителем.",
+            "entityIds": [
+              "C"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "intent": {
+        "kind": "reparent",
+        "containerId": "C",
+        "parentContainerId": "D"
+      },
+      "patch": {},
+      "expected": {
+        "status": "rejected",
+        "reason": "intent",
+        "diagnostics": [
+          {
+            "code": "HIERARCHY_PARENT_CYCLE",
+            "fieldPath": "intent.parentContainerId",
+            "messageRu": "Перемещение создаёт цикл родительских связей.",
+            "entityIds": [
+              "C",
+              "D"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "intent": {
+        "kind": "reparent",
+        "containerId": "C",
+        "parentContainerId": "R"
+      },
+      "patch": {},
+      "expected": {
+        "status": "confirmation_required",
+        "plan": {
+          "patch": {
+            "kind": "set",
+            "hierarchy": {
+              "containers": [
+                {
+                  "id": "C",
+                  "title": "C",
+                  "memberEntityIds": [],
+                  "parentContainerId": "R"
+                },
+                {
+                  "id": "D",
+                  "title": "D",
+                  "memberEntityIds": [
+                    "a",
+                    "c"
+                  ],
+                  "parentContainerId": "C"
+                },
+                {
+                  "id": "R",
+                  "title": "R",
+                  "memberEntityIds": [
+                    "d"
+                  ],
+                  "parentContainerId": null
+                }
+              ]
+            }
+          },
+          "dissolveIds": [
+            "P"
+          ],
+          "membershipDelta": []
+        }
+      }
+    },
+    {
+      "intent": {
+        "kind": "reparent",
+        "containerId": "C",
+        "parentContainerId": null
+      },
+      "patch": {},
+      "expected": {
+        "status": "confirmation_required",
+        "plan": {
+          "patch": {
+            "kind": "set",
+            "hierarchy": {
+              "containers": [
+                {
+                  "id": "C",
+                  "title": "C",
+                  "memberEntityIds": [],
+                  "parentContainerId": null
+                },
+                {
+                  "id": "D",
+                  "title": "D",
+                  "memberEntityIds": [
+                    "a",
+                    "c"
+                  ],
+                  "parentContainerId": "C"
+                },
+                {
+                  "id": "R",
+                  "title": "R",
+                  "memberEntityIds": [
+                    "d"
+                  ],
+                  "parentContainerId": null
+                }
+              ]
+            }
+          },
+          "dissolveIds": [
+            "P"
+          ],
+          "membershipDelta": []
+        }
+      }
+    },
+    {
+      "intent": {
+        "kind": "reparent",
+        "containerId": "C",
+        "parentContainerId": "missing"
+      },
+      "patch": {},
+      "expected": {
+        "status": "rejected",
+        "reason": "intent",
+        "diagnostics": [
+          {
+            "code": "HIERARCHY_DANGLING_REFERENCE",
+            "fieldPath": "intent.parentContainerId",
+            "messageRu": "Родительский контейнер не найден.",
+            "entityIds": [
+              "missing"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "intent": {
+        "kind": "create",
+        "id": "note",
+        "title": "  🔧  ",
+        "parentContainerId": "D",
+        "memberEntityIds": [
+          "b",
+          "a"
+        ]
+      },
+      "patch": {},
+      "expected": {
+        "status": "rejected",
+        "reason": "intent",
+        "diagnostics": [
+          {
+            "code": "HIERARCHY_DUPLICATE_ID",
+            "fieldPath": "intent.id",
+            "messageRu": "Идентификатор уже используется на листе.",
+            "entityIds": [
+              "note"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "intent": {
+        "kind": "create",
+        "id": "ref",
+        "title": "  🔧  ",
+        "parentContainerId": "D",
+        "memberEntityIds": [
+          "b",
+          "a"
+        ]
+      },
+      "patch": {},
+      "expected": {
+        "status": "rejected",
+        "reason": "intent",
+        "diagnostics": [
+          {
+            "code": "HIERARCHY_DUPLICATE_ID",
+            "fieldPath": "intent.id",
+            "messageRu": "Идентификатор уже используется на листе.",
+            "entityIds": [
+              "ref"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "intent": {
+        "kind": "create",
+        "id": "R",
+        "title": "  🔧  ",
+        "parentContainerId": "D",
+        "memberEntityIds": [
+          "b",
+          "a"
+        ]
+      },
+      "patch": {},
+      "expected": {
+        "status": "rejected",
+        "reason": "intent",
+        "diagnostics": [
+          {
+            "code": "HIERARCHY_DUPLICATE_ID",
+            "fieldPath": "intent.id",
+            "messageRu": "Идентификатор уже используется на листе.",
+            "entityIds": [
+              "R"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "intent": {
+        "kind": "create",
+        "id": "N",
+        "title": "  🔧  ",
+        "parentContainerId": "D",
+        "memberEntityIds": [
+          "b",
+          "a"
+        ]
+      },
+      "patch": {},
+      "expected": {
+        "status": "ready",
+        "plan": {
+          "patch": {
+            "kind": "set",
+            "hierarchy": {
+              "containers": [
+                {
+                  "id": "P",
+                  "title": "P",
+                  "memberEntityIds": [],
+                  "parentContainerId": null
+                },
+                {
+                  "id": "C",
+                  "title": "C",
+                  "memberEntityIds": [],
+                  "parentContainerId": "P"
+                },
+                {
+                  "id": "D",
+                  "title": "D",
+                  "memberEntityIds": [
+                    "c"
+                  ],
+                  "parentContainerId": "C"
+                },
+                {
+                  "id": "R",
+                  "title": "R",
+                  "memberEntityIds": [
+                    "d"
+                  ],
+                  "parentContainerId": null
+                },
+                {
+                  "id": "N",
+                  "title": "  🔧  ",
+                  "parentContainerId": "D",
+                  "memberEntityIds": [
+                    "a",
+                    "b"
+                  ]
+                }
+              ]
+            }
+          },
+          "dissolveIds": [],
+          "membershipDelta": [
+            {
+              "entityId": "a",
+              "fromContainerId": "D",
+              "toContainerId": "N"
+            },
+            {
+              "entityId": "b",
+              "fromContainerId": null,
+              "toContainerId": "N"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "intent": {
+        "kind": "create",
+        "id": "N",
+        "title": "x",
+        "memberEntityIds": []
+      },
+      "patch": {},
+      "expected": {
+        "status": "rejected",
+        "reason": "intent",
+        "diagnostics": [
+          {
+            "code": "HIERARCHY_INVALID_STRUCTURE",
+            "fieldPath": "intent.parentContainerId",
+            "messageRu": "Поле должно содержать от 1 до 64 значимых символов.",
+            "entityIds": []
+          }
+        ]
+      }
+    },
+    {
+      "intent": {
+        "kind": "rename",
+        "containerId": "P",
+        "title": "Процесс"
+      },
+      "patch": {},
+      "expected": {
+        "status": "ready",
+        "plan": {
+          "patch": {
+            "kind": "set",
+            "hierarchy": {
+              "containers": [
+                {
+                  "id": "P",
+                  "title": "Процесс",
+                  "memberEntityIds": [],
+                  "parentContainerId": null
+                },
+                {
+                  "id": "C",
+                  "title": "C",
+                  "memberEntityIds": [],
+                  "parentContainerId": "P"
+                },
+                {
+                  "id": "D",
+                  "title": "D",
+                  "memberEntityIds": [
+                    "a",
+                    "c"
+                  ],
+                  "parentContainerId": "C"
+                },
+                {
+                  "id": "R",
+                  "title": "R",
+                  "memberEntityIds": [
+                    "d"
+                  ],
+                  "parentContainerId": null
+                }
+              ]
+            }
+          },
+          "dissolveIds": [],
+          "membershipDelta": []
+        }
+      }
+    },
+    {
+      "intent": {
+        "kind": "rename",
+        "containerId": "P",
+        "title": "P"
+      },
+      "confirmed": [
+        "P"
+      ],
+      "patch": {},
+      "expected": {
+        "status": "rejected",
+        "reason": "confirmation",
+        "diagnostics": [
+          {
+            "code": "HIERARCHY_INVALID_STRUCTURE",
+            "fieldPath": "confirmedDissolveIds",
+            "messageRu": "Подтвердите точный полный набор расформировываемых контейнеров.",
+            "entityIds": []
+          }
+        ]
+      }
+    },
+    {
+      "intent": {
+        "kind": "rename",
+        "containerId": "P",
+        "title": " ",
+        "unknown": 1
+      },
+      "patch": {},
+      "expected": {
+        "status": "rejected",
+        "reason": "intent",
+        "diagnostics": [
+          {
+            "code": "HIERARCHY_INVALID_STRUCTURE",
+            "fieldPath": "intent.unknown",
+            "messageRu": "Поле не входит в формат этой команды.",
+            "entityIds": []
+          },
+          {
+            "code": "HIERARCHY_INVALID_STRUCTURE",
+            "fieldPath": "intent.title",
+            "messageRu": "Поле должно содержать от 1 до 200 значимых символов.",
+            "entityIds": []
+          }
+        ]
+      }
+    },
+    {
+      "intent": {
+        "kind": "dissolve",
+        "containerId": "D"
+      },
+      "confirmed": [
+        "D"
+      ],
+      "patch": {},
+      "expected": {
+        "status": "ready",
+        "plan": {
+          "patch": {
+            "kind": "set",
+            "hierarchy": {
+              "containers": [
+                {
+                  "id": "P",
+                  "title": "P",
+                  "memberEntityIds": [],
+                  "parentContainerId": null
+                },
+                {
+                  "id": "C",
+                  "title": "C",
+                  "memberEntityIds": [
+                    "a",
+                    "c"
+                  ],
+                  "parentContainerId": "P"
+                },
+                {
+                  "id": "R",
+                  "title": "R",
+                  "memberEntityIds": [
+                    "d"
+                  ],
+                  "parentContainerId": null
+                }
+              ]
+            }
+          },
+          "dissolveIds": [
+            "D"
+          ],
+          "membershipDelta": [
+            {
+              "entityId": "a",
+              "fromContainerId": "D",
+              "toContainerId": "C"
+            },
+            {
+              "entityId": "c",
+              "fromContainerId": "D",
+              "toContainerId": "C"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "intent": {
+        "kind": "dissolve",
+        "containerId": "C"
+      },
+      "patch": {},
+      "expected": {
+        "status": "confirmation_required",
+        "plan": {
+          "patch": {
+            "kind": "set",
+            "hierarchy": {
+              "containers": [
+                {
+                  "id": "P",
+                  "title": "P",
+                  "memberEntityIds": [],
+                  "parentContainerId": null
+                },
+                {
+                  "id": "D",
+                  "title": "D",
+                  "memberEntityIds": [
+                    "a",
+                    "c"
+                  ],
+                  "parentContainerId": "P"
+                },
+                {
+                  "id": "R",
+                  "title": "R",
+                  "memberEntityIds": [
+                    "d"
+                  ],
+                  "parentContainerId": null
+                }
+              ]
+            }
+          },
+          "dissolveIds": [
+            "C"
+          ],
+          "membershipDelta": []
+        }
+      }
+    },
+    {
+      "intent": {
+        "kind": "dissolve",
+        "containerId": "P"
+      },
+      "confirmed": [
+        "P"
+      ],
+      "patch": {
+        "hierarchy": {
+          "containers": [
+            {
+              "id": "P",
+              "title": "P",
+              "memberEntityIds": [
+                "a"
+              ],
+              "parentContainerId": null
+            }
+          ]
+        }
+      },
+      "expected": {
+        "status": "ready",
+        "plan": {
+          "patch": {
+            "kind": "remove"
+          },
+          "dissolveIds": [
+            "P"
+          ],
+          "membershipDelta": [
+            {
+              "entityId": "a",
+              "fromContainerId": "P",
+              "toContainerId": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "intent": null,
+      "patch": {
+        "hierarchy": null
+      },
+      "expected": {
+        "status": "rejected",
+        "reason": "input",
+        "diagnostics": [
+          {
+            "code": "HIERARCHY_INVALID_STRUCTURE",
+            "fieldPath": "hierarchy",
+            "messageRu": "Иерархия должна быть объектом.",
+            "entityIds": []
+          }
+        ]
+      }
+    },
+    {
+      "intent": null,
+      "patch": {},
+      "expected": {
+        "status": "rejected",
+        "reason": "intent",
+        "diagnostics": [
+          {
+            "code": "HIERARCHY_INVALID_STRUCTURE",
+            "fieldPath": "intent",
+            "messageRu": "Команда иерархии должна быть объектом.",
+            "entityIds": []
+          }
+        ]
+      }
+    }
+  ]
+}

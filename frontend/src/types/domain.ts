@@ -123,7 +123,6 @@ export interface StickyNote {
   id: string;
   x: number;
   y: number;
-  title?: string;
   text: string;
 }
 

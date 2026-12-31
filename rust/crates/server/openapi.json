@@ -1,0 +1,5097 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Конструктор производства — API",
+    "version": "2.0.0"
+  },
+  "paths": {
+    "/api/health/live": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Live",
+        "operationId": "live_api_health_live_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/health": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Ready",
+        "operationId": "ready_api_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/health/ready": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Ready",
+        "operationId": "ready_api_health_ready_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/join": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Join",
+        "operationId": "join_api_auth_join_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/JoinByInviteRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthSessionResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/login": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Login",
+        "operationId": "login_api_auth_login_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthSessionResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/refresh": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Refresh",
+        "operationId": "refresh_api_auth_refresh_post",
+        "parameters": [
+          {
+            "name": "X-Requested-With",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Requested-With"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthSessionResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/logout": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Logout",
+        "operationId": "logout_api_auth_logout_post",
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          }
+        }
+      }
+    },
+    "/api/auth/me": {
+      "get": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Me",
+        "operationId": "me_api_auth_me_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserProfileResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/teams": {
+      "post": {
+        "tags": [
+          "teams"
+        ],
+        "summary": "Bootstrap",
+        "operationId": "bootstrap_api_teams_post",
+        "parameters": [
+          {
+            "name": "X-Bootstrap-Token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Bootstrap-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TeamBootstrapRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthSessionResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/teams/{team_id}/invites": {
+      "post": {
+        "tags": [
+          "teams"
+        ],
+        "summary": "Create Invite",
+        "operationId": "create_invite_api_teams__team_id__invites_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "team_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Team Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InviteCreateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InviteCreateResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "teams"
+        ],
+        "summary": "List Invites",
+        "operationId": "list_invites_api_teams__team_id__invites_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "team_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Team Id"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          },
+          {
+            "name": "sort_by",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "created_at",
+                "expires_at"
+              ],
+              "type": "string",
+              "default": "created_at",
+              "title": "Sort By"
+            }
+          },
+          {
+            "name": "sort_order",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "type": "string",
+              "default": "desc",
+              "title": "Sort Order"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Page_InviteSummaryResponse_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/teams/{team_id}/invites/{invite_id}": {
+      "delete": {
+        "tags": [
+          "teams"
+        ],
+        "summary": "Revoke Invite",
+        "operationId": "revoke_invite_api_teams__team_id__invites__invite_id__delete",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "team_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Team Id"
+            }
+          },
+          {
+            "name": "invite_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Invite Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/templates": {
+      "get": {
+        "tags": [
+          "templates"
+        ],
+        "summary": "Templates",
+        "operationId": "templates_api_templates_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TemplatesResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/projects": {
+      "post": {
+        "tags": [
+          "projects"
+        ],
+        "summary": "Create",
+        "operationId": "create_api_projects_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProjectCreateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectDetailResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "projects"
+        ],
+        "summary": "List Projects",
+        "operationId": "list_projects_api_projects_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          },
+          {
+            "name": "sort_by",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "updated_at",
+                "created_at",
+                "name"
+              ],
+              "type": "string",
+              "default": "updated_at",
+              "title": "Sort By"
+            }
+          },
+          {
+            "name": "sort_order",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "type": "string",
+              "default": "desc",
+              "title": "Sort Order"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Page_ProjectListItemResponse_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/projects/{project_id}": {
+      "get": {
+        "tags": [
+          "projects"
+        ],
+        "summary": "Get Project",
+        "operationId": "get_project_api_projects__project_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Project Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectDetailResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "projects"
+        ],
+        "summary": "Update",
+        "operationId": "update_api_projects__project_id__put",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Project Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProjectUpdateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectDetailResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "projects"
+        ],
+        "summary": "Remove",
+        "operationId": "remove_api_projects__project_id__delete",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "expected_version",
+            "in": "query",
+            "required": false,
+            "description": "Версия проекта, которую пользователь подтвердил для удаления. При несовпадении данные сохраняются.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "409": {
+            "description": "VERSION_CONFLICT: проект изменился после открытия подтверждения. Обновите список и проверьте изменения."
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/projects/{project_id}/runs": {
+      "post": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "Create",
+        "operationId": "create_api_projects__project_id__runs_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Project Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ShiftRunCreateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShiftRunResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "List Runs",
+        "operationId": "list_runs_api_projects__project_id__runs_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "sheet_key",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Sheet Key"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          },
+          {
+            "name": "sort_by",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "created_at",
+                "valid_output",
+                "vpp_min"
+              ],
+              "type": "string",
+              "default": "created_at",
+              "title": "Sort By"
+            }
+          },
+          {
+            "name": "sort_order",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "type": "string",
+              "default": "desc",
+              "title": "Sort Order"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Page_ShiftRunSummaryResponse_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/projects/{project_id}/runs/{run_id}": {
+      "get": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "Get Run",
+        "operationId": "get_run_api_projects__project_id__runs__run_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Run Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShiftRunResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/projects/{project_id}/losses": {
+      "post": {
+        "tags": [
+          "losses"
+        ],
+        "summary": "Create",
+        "operationId": "create_api_projects__project_id__losses_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Project Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LossCaseCreateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LossCaseResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "losses"
+        ],
+        "summary": "List Losses",
+        "operationId": "list_losses_api_projects__project_id__losses_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "sheet_key",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Sheet Key"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "draft",
+                    "applied"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          },
+          {
+            "name": "sort_by",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "updated_at",
+                "created_at"
+              ],
+              "type": "string",
+              "default": "updated_at",
+              "title": "Sort By"
+            }
+          },
+          {
+            "name": "sort_order",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "type": "string",
+              "default": "desc",
+              "title": "Sort Order"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Page_LossCaseResponse_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/projects/{project_id}/losses/{loss_id}": {
+      "put": {
+        "tags": [
+          "losses"
+        ],
+        "summary": "Update",
+        "operationId": "update_api_projects__project_id__losses__loss_id__put",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "loss_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Loss Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LossCaseUpdateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LossCaseResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "losses"
+        ],
+        "summary": "Remove",
+        "operationId": "remove_api_projects__project_id__losses__loss_id__delete",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "loss_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Loss Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/projects/{project_id}/acceptance-check": {
+      "post": {
+        "tags": [
+          "acceptance"
+        ],
+        "summary": "Create",
+        "operationId": "create_api_projects__project_id__acceptance_check_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Project Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AcceptanceCheckRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AcceptanceCheckResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/projects/{project_id}/acceptance-checks": {
+      "get": {
+        "tags": [
+          "acceptance"
+        ],
+        "summary": "List Checks",
+        "operationId": "list_checks_api_projects__project_id__acceptance_checks_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "sheet_key",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Sheet Key"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          },
+          {
+            "name": "sort_by",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "const": "created_at",
+              "type": "string",
+              "default": "created_at",
+              "title": "Sort By"
+            }
+          },
+          {
+            "name": "sort_order",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "type": "string",
+              "default": "desc",
+              "title": "Sort Order"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Page_AcceptanceCheckResponse_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AcceptanceCheckRequest": {
+        "properties": {
+          "run_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Run Id"
+          },
+          "sheet_key": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Sheet Key"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "run_id",
+          "sheet_key"
+        ],
+        "title": "AcceptanceCheckRequest"
+      },
+      "AcceptanceCheckResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "project_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Project Id"
+          },
+          "run_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Run Id"
+          },
+          "sheet_key": {
+            "type": "string",
+            "title": "Sheet Key"
+          },
+          "document_version": {
+            "type": "integer",
+            "title": "Document Version"
+          },
+          "passed": {
+            "type": "boolean",
+            "title": "Passed"
+          },
+          "criteria": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Criteria"
+          },
+          "checked_by_user_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Checked By User Id"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "project_id",
+          "run_id",
+          "sheet_key",
+          "document_version",
+          "passed",
+          "criteria",
+          "checked_by_user_id",
+          "created_at"
+        ],
+        "title": "AcceptanceCheckResponse"
+      },
+      "AuthSessionResponse": {
+        "properties": {
+          "access_token": {
+            "type": "string",
+            "title": "Access Token"
+          },
+          "token_type": {
+            "type": "string",
+            "const": "bearer",
+            "title": "Token Type",
+            "default": "bearer"
+          },
+          "expires_in": {
+            "type": "integer",
+            "title": "Expires In"
+          },
+          "user": {
+            "$ref": "#/components/schemas/UserProfileResponse"
+          }
+        },
+        "type": "object",
+        "required": [
+          "access_token",
+          "expires_in",
+          "user"
+        ],
+        "title": "AuthSessionResponse"
+      },
+      "ComputedMark": {
+        "properties": {
+          "minute": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Minute"
+          },
+          "plan": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Plan"
+          },
+          "fact": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Fact"
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 2000,
+            "title": "Reason"
+          },
+          "deviation": {
+            "type": "number",
+            "title": "Deviation"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "minute",
+          "plan",
+          "fact",
+          "reason",
+          "deviation"
+        ],
+        "title": "ComputedMark"
+      },
+      "DocumentImport": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "teamId": {
+            "type": "string",
+            "title": "Teamid"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Name"
+          },
+          "templateCode": {
+            "type": "string",
+            "maxLength": 64,
+            "title": "Templatecode"
+          },
+          "schemaVersion": {
+            "type": "integer",
+            "enum": [
+              2,
+              3
+            ],
+            "title": "Schemaversion"
+          },
+          "activeSheetId": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Activesheetid"
+          },
+          "compareBaselineSheetId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Comparebaselinesheetid"
+          },
+          "sheets": {
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/ProcessSheetV2"
+                },
+                {
+                  "$ref": "#/components/schemas/ProcessSheetV3"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "schemaVersion",
+                "mapping": {
+                  "2": "#/components/schemas/ProcessSheetV2",
+                  "3": "#/components/schemas/ProcessSheetV3"
+                }
+              }
+            },
+            "type": "array",
+            "maxItems": 30,
+            "minItems": 1,
+            "title": "Sheets"
+          },
+          "losses": {
+            "items": {
+              "$ref": "#/components/schemas/LossDocument"
+            },
+            "type": "array",
+            "title": "Losses"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Version"
+          },
+          "updatedAt": {
+            "type": "string",
+            "title": "Updatedat"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "teamId",
+          "name",
+          "templateCode",
+          "schemaVersion",
+          "activeSheetId",
+          "sheets",
+          "version",
+          "updatedAt"
+        ],
+        "title": "DocumentImport"
+      },
+      "Edge": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Id"
+          },
+          "from": {
+            "type": "string",
+            "title": "From"
+          },
+          "to": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "To"
+          },
+          "method": {
+            "type": "string",
+            "enum": [
+              "Вручную",
+              "Тележка",
+              "Машина",
+              "Грузовик",
+              "Последовательность",
+              "Переход между столами"
+            ],
+            "title": "Method"
+          },
+          "timeValue": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Timevalue"
+          },
+          "timeUnit": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "сек",
+                  "мин"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Timeunit"
+          },
+          "batchSize": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Batchsize"
+          },
+          "bufferCapacity": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Buffercapacity"
+          },
+          "costRub": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Costrub"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "from",
+          "to",
+          "method",
+          "timeValue",
+          "timeUnit",
+          "batchSize",
+          "costRub"
+        ],
+        "title": "Edge"
+      },
+      "Finance": {
+        "properties": {
+          "operatorWageRub": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Operatorwagerub"
+          },
+          "logistWageRub": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Logistwagerub"
+          },
+          "logistCount": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Logistcount"
+          },
+          "otkWageRub": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Otkwagerub"
+          },
+          "otkCount": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Otkcount"
+          },
+          "prodLeadWageRub": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Prodleadwagerub"
+          },
+          "laborManagerWageRub": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Labormanagerwagerub"
+          },
+          "imprManagerWageRub": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Imprmanagerwagerub"
+          },
+          "imprManagerCount": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Imprmanagercount"
+          },
+          "areaRatePerSqmRub": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Arearatepersqmrub"
+          },
+          "totalAreaSqm": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Totalareasqm"
+          },
+          "tableCostRub": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Tablecostrub"
+          },
+          "screwdriverCostRub": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Screwdrivercostrub"
+          },
+          "screwdriversCount": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Screwdriverscount"
+          },
+          "materialCostPerUnitRub": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Materialcostperunitrub"
+          },
+          "fixedOverheadOhrRub": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Fixedoverheadohrrub"
+          },
+          "safetyFinePerViolationRub": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Safetyfineperviolationrub"
+          },
+          "revenuePerUnitRub": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Revenueperunitrub"
+          },
+          "clientClaimsRub": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Clientclaimsrub"
+          },
+          "costPeriod": {
+            "type": "string",
+            "enum": [
+              "shift",
+              "month",
+              "year"
+            ],
+            "title": "Costperiod"
+          },
+          "shiftCountPerPeriod": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Shiftcountperperiod"
+          },
+          "workingDaysPerPeriod": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Workingdaysperperiod"
+          },
+          "depreciationPeriodShifts": {
+            "type": "number",
+            "minimum": 1.0,
+            "title": "Depreciationperiodshifts"
+          },
+          "depreciationMode": {
+            "type": "string",
+            "enum": [
+              "per_period_allocated",
+              "full_capex_shift_provisional",
+              "excluded_from_unit_cost"
+            ],
+            "title": "Depreciationmode"
+          },
+          "costAccountingMode": {
+            "type": "string",
+            "enum": [
+              "normalized_period",
+              "rck_stand_provisional"
+            ],
+            "title": "Costaccountingmode"
+          },
+          "deriveCountsFromGraph": {
+            "type": "boolean",
+            "title": "Derivecountsfromgraph"
+          },
+          "fixedOverheadAllocationFactor": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Fixedoverheadallocationfactor"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "operatorWageRub",
+          "logistWageRub",
+          "logistCount",
+          "otkWageRub",
+          "otkCount",
+          "prodLeadWageRub",
+          "laborManagerWageRub",
+          "imprManagerWageRub",
+          "imprManagerCount",
+          "areaRatePerSqmRub",
+          "totalAreaSqm",
+          "tableCostRub",
+          "screwdriverCostRub",
+          "screwdriversCount",
+          "materialCostPerUnitRub",
+          "fixedOverheadOhrRub",
+          "safetyFinePerViolationRub",
+          "revenuePerUnitRub",
+          "clientClaimsRub",
+          "costPeriod",
+          "shiftCountPerPeriod",
+          "workingDaysPerPeriod",
+          "depreciationPeriodShifts",
+          "depreciationMode",
+          "costAccountingMode",
+          "deriveCountsFromGraph",
+          "fixedOverheadAllocationFactor"
+        ],
+        "title": "Finance"
+      },
+      "Group": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Id"
+          },
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 200,
+            "title": "Title"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "workstation",
+              "assembly",
+              "otk",
+              "zone"
+            ],
+            "title": "Kind"
+          },
+          "x": {
+            "type": "number",
+            "title": "X"
+          },
+          "y": {
+            "type": "number",
+            "title": "Y"
+          },
+          "w": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "W"
+          },
+          "h": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "H"
+          },
+          "staff": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Staff"
+          },
+          "executionMode": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "serial",
+                  "parallel_independent",
+                  "parallel_split"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Executionmode"
+          },
+          "elapsedCycleSec": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Elapsedcyclesec"
+          },
+          "cycleTimeSource": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "steps_sum",
+                  "measured_elapsed",
+                  "parallel_split_confirmed"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cycletimesource"
+          },
+          "assignedStaffIds": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Assignedstaffids"
+          },
+          "tableCostRub": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Tablecostrub"
+          },
+          "equipmentCostRub": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Equipmentcostrub"
+          },
+          "areaSqm": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Areasqm"
+          },
+          "locked": {
+            "type": "boolean",
+            "title": "Locked"
+          },
+          "collapsed": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Collapsed"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "code",
+          "title",
+          "kind",
+          "x",
+          "y",
+          "w",
+          "h",
+          "staff",
+          "tableCostRub",
+          "equipmentCostRub",
+          "areaSqm",
+          "locked"
+        ],
+        "title": "Group"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "default": "ok"
+          },
+          "db": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Db"
+          }
+        },
+        "type": "object",
+        "title": "HealthResponse"
+      },
+      "InviteCreateRequest": {
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": [
+              "leader",
+              "analyst",
+              "developer",
+              "checker"
+            ],
+            "title": "Role"
+          },
+          "expires_in_hours": {
+            "type": "integer",
+            "maximum": 720.0,
+            "minimum": 1.0,
+            "title": "Expires In Hours",
+            "default": 24
+          },
+          "max_uses": {
+            "type": "integer",
+            "maximum": 50.0,
+            "minimum": 1.0,
+            "title": "Max Uses",
+            "default": 1
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "role"
+        ],
+        "title": "InviteCreateRequest"
+      },
+      "InviteCreateResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "team_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Team Id"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "leader",
+              "analyst",
+              "developer",
+              "checker"
+            ],
+            "title": "Role"
+          },
+          "max_uses": {
+            "type": "integer",
+            "title": "Max Uses"
+          },
+          "used_count": {
+            "type": "integer",
+            "title": "Used Count"
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Expires At"
+          },
+          "revoked_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Revoked At"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "invite_code": {
+            "type": "string",
+            "title": "Invite Code"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "team_id",
+          "role",
+          "max_uses",
+          "used_count",
+          "expires_at",
+          "revoked_at",
+          "created_at",
+          "invite_code"
+        ],
+        "title": "InviteCreateResponse"
+      },
+      "InviteSummaryResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "team_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Team Id"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "leader",
+              "analyst",
+              "developer",
+              "checker"
+            ],
+            "title": "Role"
+          },
+          "max_uses": {
+            "type": "integer",
+            "title": "Max Uses"
+          },
+          "used_count": {
+            "type": "integer",
+            "title": "Used Count"
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Expires At"
+          },
+          "revoked_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Revoked At"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "team_id",
+          "role",
+          "max_uses",
+          "used_count",
+          "expires_at",
+          "revoked_at",
+          "created_at"
+        ],
+        "title": "InviteSummaryResponse"
+      },
+      "Ishikawa": {
+        "properties": {
+          "Люди": {
+            "type": "string",
+            "title": "Люди"
+          },
+          "Оборудование": {
+            "type": "string",
+            "title": "Оборудование"
+          },
+          "Материалы": {
+            "type": "string",
+            "title": "Материалы"
+          },
+          "Методы": {
+            "type": "string",
+            "title": "Методы"
+          },
+          "Среда": {
+            "type": "string",
+            "title": "Среда"
+          },
+          "Измерения": {
+            "type": "string",
+            "title": "Измерения"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "Люди",
+          "Оборудование",
+          "Материалы",
+          "Методы",
+          "Среда",
+          "Измерения"
+        ],
+        "title": "Ishikawa"
+      },
+      "JoinByInviteRequest": {
+        "properties": {
+          "invite_code": {
+            "type": "string",
+            "maxLength": 256,
+            "minLength": 8,
+            "title": "Invite Code"
+          },
+          "login": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_.-]{3,64}$",
+            "title": "Login"
+          },
+          "password": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 8,
+            "title": "Password"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "invite_code",
+          "login",
+          "password"
+        ],
+        "title": "JoinByInviteRequest"
+      },
+      "LoginRequest": {
+        "properties": {
+          "login": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_.-]{3,64}$",
+            "title": "Login"
+          },
+          "password": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Password"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "login",
+          "password"
+        ],
+        "title": "LoginRequest"
+      },
+      "LossAnalysis": {
+        "properties": {
+          "whys": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 5,
+            "title": "Whys"
+          },
+          "rootWhyIndex": {
+            "type": "integer",
+            "maximum": 4.0,
+            "minimum": -1.0,
+            "title": "Rootwhyindex"
+          },
+          "rootIshikawaBranch": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "Люди",
+                  "Оборудование",
+                  "Материалы",
+                  "Методы",
+                  "Среда",
+                  "Измерения"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rootishikawabranch"
+          },
+          "ishikawa6M": {
+            "$ref": "#/components/schemas/Ishikawa"
+          },
+          "d3Containment": {
+            "type": "string",
+            "title": "D3Containment"
+          },
+          "d5Action": {
+            "type": "string",
+            "title": "D5Action"
+          },
+          "targetMetric": {
+            "type": "string",
+            "enum": [
+              "vpp",
+              "output",
+              "nzp"
+            ],
+            "title": "Targetmetric"
+          },
+          "d8Standardization": {
+            "type": "string",
+            "title": "D8Standardization"
+          },
+          "linkedOptimizationAction": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "pei_batch_1",
+                  "rebalance_bottleneck",
+                  "custom"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Linkedoptimizationaction"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "whys",
+          "rootWhyIndex",
+          "ishikawa6M",
+          "d3Containment",
+          "d5Action",
+          "targetMetric",
+          "d8Standardization"
+        ],
+        "title": "LossAnalysis"
+      },
+      "LossCaseCreateRequest": {
+        "properties": {
+          "node_or_edge_id": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Node Or Edge Id"
+          },
+          "node_title": {
+            "type": "string",
+            "maxLength": 200,
+            "title": "Node Title"
+          },
+          "muda_type": {
+            "type": "string",
+            "enum": [
+              "Перепроизводство",
+              "Избыточные запасы",
+              "Излишняя транспортировка",
+              "Лишние движения",
+              "Избыточная обработка",
+              "Брак и переделка",
+              "Ожидание"
+            ],
+            "title": "Muda Type"
+          },
+          "observation": {
+            "type": "string",
+            "maxLength": 10000,
+            "title": "Observation"
+          },
+          "analysis": {
+            "$ref": "#/components/schemas/LossAnalysis"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "applied"
+            ],
+            "title": "Status",
+            "default": "draft"
+          },
+          "id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id"
+          },
+          "sheet_key": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Sheet Key"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "node_or_edge_id",
+          "node_title",
+          "muda_type",
+          "observation",
+          "analysis",
+          "sheet_key"
+        ],
+        "title": "LossCaseCreateRequest"
+      },
+      "LossCaseResponse": {
+        "properties": {
+          "node_or_edge_id": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Node Or Edge Id"
+          },
+          "node_title": {
+            "type": "string",
+            "maxLength": 200,
+            "title": "Node Title"
+          },
+          "muda_type": {
+            "type": "string",
+            "enum": [
+              "Перепроизводство",
+              "Избыточные запасы",
+              "Излишняя транспортировка",
+              "Лишние движения",
+              "Избыточная обработка",
+              "Брак и переделка",
+              "Ожидание"
+            ],
+            "title": "Muda Type"
+          },
+          "observation": {
+            "type": "string",
+            "maxLength": 10000,
+            "title": "Observation"
+          },
+          "analysis": {
+            "$ref": "#/components/schemas/LossAnalysis"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "applied"
+            ],
+            "title": "Status",
+            "default": "draft"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "project_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Project Id"
+          },
+          "sheet_key": {
+            "type": "string",
+            "title": "Sheet Key"
+          },
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "node_or_edge_id",
+          "node_title",
+          "muda_type",
+          "observation",
+          "analysis",
+          "id",
+          "project_id",
+          "sheet_key",
+          "version",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "LossCaseResponse"
+      },
+      "LossCaseUpdateRequest": {
+        "properties": {
+          "node_or_edge_id": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Node Or Edge Id"
+          },
+          "node_title": {
+            "type": "string",
+            "maxLength": 200,
+            "title": "Node Title"
+          },
+          "muda_type": {
+            "type": "string",
+            "enum": [
+              "Перепроизводство",
+              "Избыточные запасы",
+              "Излишняя транспортировка",
+              "Лишние движения",
+              "Избыточная обработка",
+              "Брак и переделка",
+              "Ожидание"
+            ],
+            "title": "Muda Type"
+          },
+          "observation": {
+            "type": "string",
+            "maxLength": 10000,
+            "title": "Observation"
+          },
+          "analysis": {
+            "$ref": "#/components/schemas/LossAnalysis"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "applied"
+            ],
+            "title": "Status",
+            "default": "draft"
+          },
+          "expected_version": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Expected Version"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "node_or_edge_id",
+          "node_title",
+          "muda_type",
+          "observation",
+          "analysis",
+          "expected_version"
+        ],
+        "title": "LossCaseUpdateRequest"
+      },
+      "LossDocument": {
+        "properties": {
+          "whys": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 5,
+            "title": "Whys"
+          },
+          "rootWhyIndex": {
+            "type": "integer",
+            "maximum": 4.0,
+            "minimum": -1.0,
+            "title": "Rootwhyindex"
+          },
+          "rootIshikawaBranch": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "Люди",
+                  "Оборудование",
+                  "Материалы",
+                  "Методы",
+                  "Среда",
+                  "Измерения"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rootishikawabranch"
+          },
+          "ishikawa6M": {
+            "$ref": "#/components/schemas/Ishikawa"
+          },
+          "d3Containment": {
+            "type": "string",
+            "title": "D3Containment"
+          },
+          "d5Action": {
+            "type": "string",
+            "title": "D5Action"
+          },
+          "targetMetric": {
+            "type": "string",
+            "enum": [
+              "vpp",
+              "output",
+              "nzp"
+            ],
+            "title": "Targetmetric"
+          },
+          "d8Standardization": {
+            "type": "string",
+            "title": "D8Standardization"
+          },
+          "linkedOptimizationAction": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "pei_batch_1",
+                  "rebalance_bottleneck",
+                  "custom"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Linkedoptimizationaction"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "sheetId": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Sheetid"
+          },
+          "nodeOrEdgeId": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Nodeoredgeid"
+          },
+          "nodeTitle": {
+            "type": "string",
+            "maxLength": 200,
+            "title": "Nodetitle"
+          },
+          "mudaType": {
+            "type": "string",
+            "maxLength": 64,
+            "title": "Mudatype"
+          },
+          "observation": {
+            "type": "string",
+            "maxLength": 10000,
+            "title": "Observation"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "applied"
+            ],
+            "title": "Status"
+          },
+          "version": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Version"
+          },
+          "updatedAt": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Updatedat"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "whys",
+          "rootWhyIndex",
+          "ishikawa6M",
+          "d3Containment",
+          "d5Action",
+          "targetMetric",
+          "d8Standardization",
+          "id",
+          "sheetId",
+          "nodeOrEdgeId",
+          "nodeTitle",
+          "mudaType",
+          "observation",
+          "status"
+        ],
+        "title": "LossDocument"
+      },
+      "Mark": {
+        "properties": {
+          "minute": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Minute"
+          },
+          "plan": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Plan"
+          },
+          "fact": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Fact"
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 2000,
+            "title": "Reason"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "minute",
+          "plan",
+          "fact",
+          "reason"
+        ],
+        "title": "Mark"
+      },
+      "Node": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Id"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "warehouse",
+              "output",
+              "workstation",
+              "machine",
+              "assembly",
+              "otk",
+              "operation",
+              "step",
+              "ref"
+            ],
+            "title": "Kind"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 200,
+            "title": "Title"
+          },
+          "x": {
+            "type": "number",
+            "title": "X"
+          },
+          "y": {
+            "type": "number",
+            "title": "Y"
+          },
+          "timeValue": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Timevalue"
+          },
+          "timeUnit": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "сек",
+                  "мин"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Timeunit"
+          },
+          "staff": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Staff"
+          },
+          "executionMode": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "serial",
+                  "parallel_independent",
+                  "parallel_split"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Executionmode"
+          },
+          "elapsedCycleSec": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Elapsedcyclesec"
+          },
+          "cycleTimeSource": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "steps_sum",
+                  "measured_elapsed",
+                  "parallel_split_confirmed"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cycletimesource"
+          },
+          "assignedStaffIds": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Assignedstaffids"
+          },
+          "overheadRub": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Overheadrub"
+          },
+          "locked": {
+            "type": "boolean",
+            "title": "Locked"
+          },
+          "stationGroupId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stationgroupid"
+          },
+          "stepNo": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stepno"
+          },
+          "dependsOnStepIds": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dependsonstepids"
+          },
+          "qualityCriterion": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Qualitycriterion"
+          },
+          "tooling": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tooling"
+          },
+          "requiredSkill": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Requiredskill"
+          },
+          "stockQty": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stockqty"
+          },
+          "capacityQty": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Capacityqty"
+          },
+          "unitPriceRub": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unitpricerub"
+          },
+          "targetRatePerShift": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Targetratepershift"
+          },
+          "storageRule": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Storagerule"
+          },
+          "refSheetId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Refsheetid"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "title",
+          "x",
+          "y",
+          "timeValue",
+          "timeUnit",
+          "staff",
+          "overheadRub",
+          "locked"
+        ],
+        "title": "Node"
+      },
+      "Nzp": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 200,
+            "title": "Name"
+          },
+          "priceRub": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Pricerub"
+          },
+          "qtyStart": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Qtystart"
+          },
+          "qtyEnd": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Qtyend"
+          },
+          "isFastener": {
+            "type": "boolean",
+            "title": "Isfastener"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "priceRub",
+          "qtyStart",
+          "qtyEnd",
+          "isFastener"
+        ],
+        "title": "Nzp"
+      },
+      "Page_AcceptanceCheckResponse_": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/AcceptanceCheckResponse"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "limit": {
+            "type": "integer",
+            "title": "Limit"
+          },
+          "offset": {
+            "type": "integer",
+            "title": "Offset"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "total",
+          "limit",
+          "offset"
+        ],
+        "title": "Page[AcceptanceCheckResponse]"
+      },
+      "Page_InviteSummaryResponse_": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/InviteSummaryResponse"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "limit": {
+            "type": "integer",
+            "title": "Limit"
+          },
+          "offset": {
+            "type": "integer",
+            "title": "Offset"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "total",
+          "limit",
+          "offset"
+        ],
+        "title": "Page[InviteSummaryResponse]"
+      },
+      "Page_LossCaseResponse_": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/LossCaseResponse"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "limit": {
+            "type": "integer",
+            "title": "Limit"
+          },
+          "offset": {
+            "type": "integer",
+            "title": "Offset"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "total",
+          "limit",
+          "offset"
+        ],
+        "title": "Page[LossCaseResponse]"
+      },
+      "Page_ProjectListItemResponse_": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ProjectListItemResponse"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "limit": {
+            "type": "integer",
+            "title": "Limit"
+          },
+          "offset": {
+            "type": "integer",
+            "title": "Offset"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "total",
+          "limit",
+          "offset"
+        ],
+        "title": "Page[ProjectListItemResponse]"
+      },
+      "Page_ShiftRunSummaryResponse_": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ShiftRunSummaryResponse"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "limit": {
+            "type": "integer",
+            "title": "Limit"
+          },
+          "offset": {
+            "type": "integer",
+            "title": "Offset"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "total",
+          "limit",
+          "offset"
+        ],
+        "title": "Page[ShiftRunSummaryResponse]"
+      },
+      "Personnel": {
+        "properties": {
+          "workScore": {
+            "type": "number",
+            "maximum": 10.0,
+            "minimum": 0.0,
+            "title": "Workscore"
+          },
+          "teamScore": {
+            "type": "number",
+            "maximum": 10.0,
+            "minimum": 0.0,
+            "title": "Teamscore"
+          },
+          "leaderScore": {
+            "type": "number",
+            "maximum": 10.0,
+            "minimum": 0.0,
+            "title": "Leaderscore"
+          },
+          "idleLimitPct": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Idlelimitpct"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "workScore",
+          "teamScore",
+          "leaderScore",
+          "idleLimitPct"
+        ],
+        "title": "Personnel"
+      },
+      "ProcessContainer": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Id"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Title"
+          },
+          "parentContainerId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parentcontainerid"
+          },
+          "memberEntityIds": {
+            "items": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1
+            },
+            "type": "array",
+            "maxItems": 6000,
+            "title": "Memberentityids"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "parentContainerId",
+          "memberEntityIds"
+        ],
+        "title": "ProcessContainer"
+      },
+      "ProcessHierarchy": {
+        "properties": {
+          "containers": {
+            "items": {
+              "$ref": "#/components/schemas/ProcessContainer"
+            },
+            "type": "array",
+            "maxItems": 1000,
+            "minItems": 1,
+            "title": "Containers"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "containers"
+        ],
+        "title": "ProcessHierarchy"
+      },
+      "ProcessSheetV2": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Name"
+          },
+          "viewLevel": {
+            "type": "string",
+            "enum": [
+              "stations",
+              "steps"
+            ],
+            "title": "Viewlevel"
+          },
+          "shiftConfig": {
+            "$ref": "#/components/schemas/ShiftConfig"
+          },
+          "groups": {
+            "items": {
+              "$ref": "#/components/schemas/Group"
+            },
+            "type": "array",
+            "maxItems": 1000,
+            "title": "Groups"
+          },
+          "nodes": {
+            "items": {
+              "$ref": "#/components/schemas/Node"
+            },
+            "type": "array",
+            "maxItems": 5000,
+            "title": "Nodes"
+          },
+          "edges": {
+            "items": {
+              "$ref": "#/components/schemas/Edge"
+            },
+            "type": "array",
+            "maxItems": 10000,
+            "title": "Edges"
+          },
+          "stickies": {
+            "items": {
+              "$ref": "#/components/schemas/Sticky"
+            },
+            "type": "array",
+            "maxItems": 1000,
+            "title": "Stickies"
+          },
+          "manualMarks": {
+            "items": {
+              "$ref": "#/components/schemas/Mark"
+            },
+            "type": "array",
+            "title": "Manualmarks"
+          },
+          "nzpItems": {
+            "items": {
+              "$ref": "#/components/schemas/Nzp"
+            },
+            "type": "array",
+            "title": "Nzpitems"
+          },
+          "safety": {
+            "$ref": "#/components/schemas/Safety"
+          },
+          "personnel": {
+            "$ref": "#/components/schemas/Personnel"
+          },
+          "finance": {
+            "$ref": "#/components/schemas/Finance"
+          },
+          "testDivZeroMode": {
+            "type": "boolean",
+            "title": "Testdivzeromode"
+          },
+          "schemaVersion": {
+            "type": "integer",
+            "const": 2,
+            "title": "Schemaversion"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "viewLevel",
+          "shiftConfig",
+          "groups",
+          "nodes",
+          "edges",
+          "stickies",
+          "manualMarks",
+          "nzpItems",
+          "safety",
+          "personnel",
+          "finance",
+          "testDivZeroMode",
+          "schemaVersion"
+        ],
+        "title": "ProcessSheetV2"
+      },
+      "ProcessSheetV3": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Name"
+          },
+          "viewLevel": {
+            "type": "string",
+            "enum": [
+              "stations",
+              "steps"
+            ],
+            "title": "Viewlevel"
+          },
+          "shiftConfig": {
+            "$ref": "#/components/schemas/ShiftConfig"
+          },
+          "groups": {
+            "items": {
+              "$ref": "#/components/schemas/Group"
+            },
+            "type": "array",
+            "maxItems": 1000,
+            "title": "Groups"
+          },
+          "nodes": {
+            "items": {
+              "$ref": "#/components/schemas/Node"
+            },
+            "type": "array",
+            "maxItems": 5000,
+            "title": "Nodes"
+          },
+          "edges": {
+            "items": {
+              "$ref": "#/components/schemas/Edge"
+            },
+            "type": "array",
+            "maxItems": 10000,
+            "title": "Edges"
+          },
+          "stickies": {
+            "items": {
+              "$ref": "#/components/schemas/Sticky"
+            },
+            "type": "array",
+            "maxItems": 1000,
+            "title": "Stickies"
+          },
+          "manualMarks": {
+            "items": {
+              "$ref": "#/components/schemas/Mark"
+            },
+            "type": "array",
+            "title": "Manualmarks"
+          },
+          "nzpItems": {
+            "items": {
+              "$ref": "#/components/schemas/Nzp"
+            },
+            "type": "array",
+            "title": "Nzpitems"
+          },
+          "safety": {
+            "$ref": "#/components/schemas/Safety"
+          },
+          "personnel": {
+            "$ref": "#/components/schemas/Personnel"
+          },
+          "finance": {
+            "$ref": "#/components/schemas/Finance"
+          },
+          "testDivZeroMode": {
+            "type": "boolean",
+            "title": "Testdivzeromode"
+          },
+          "schemaVersion": {
+            "type": "integer",
+            "const": 3,
+            "title": "Schemaversion"
+          },
+          "hierarchy": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ProcessHierarchy"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "viewLevel",
+          "shiftConfig",
+          "groups",
+          "nodes",
+          "edges",
+          "stickies",
+          "manualMarks",
+          "nzpItems",
+          "safety",
+          "personnel",
+          "finance",
+          "testDivZeroMode",
+          "schemaVersion"
+        ],
+        "title": "ProcessSheetV3"
+      },
+      "ProjectCreateRequest": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Name"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "template",
+              "empty",
+              "import"
+            ],
+            "title": "Source"
+          },
+          "template_code": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "factory_processes",
+                  "furniture_plant"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Template Code"
+          },
+          "initial_document": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DocumentImport"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name",
+          "source"
+        ],
+        "title": "ProjectCreateRequest"
+      },
+      "ProjectDetailResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "team_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Team Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "template_code": {
+            "type": "string",
+            "title": "Template Code"
+          },
+          "schema_version": {
+            "type": "integer",
+            "title": "Schema Version"
+          },
+          "active_sheet_id": {
+            "type": "string",
+            "title": "Active Sheet Id"
+          },
+          "sheets_count": {
+            "type": "integer",
+            "title": "Sheets Count"
+          },
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          },
+          "compare_baseline_sheet_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Compare Baseline Sheet Id"
+          },
+          "sheets": {
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/ProcessSheetV2"
+                },
+                {
+                  "$ref": "#/components/schemas/ProcessSheetV3"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "schemaVersion",
+                "mapping": {
+                  "2": "#/components/schemas/ProcessSheetV2",
+                  "3": "#/components/schemas/ProcessSheetV3"
+                }
+              }
+            },
+            "type": "array",
+            "title": "Sheets"
+          },
+          "losses": {
+            "items": {
+              "$ref": "#/components/schemas/LossDocument"
+            },
+            "type": "array",
+            "title": "Losses"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "team_id",
+          "name",
+          "template_code",
+          "schema_version",
+          "active_sheet_id",
+          "sheets_count",
+          "version",
+          "created_at",
+          "updated_at",
+          "compare_baseline_sheet_id",
+          "sheets",
+          "losses"
+        ],
+        "title": "ProjectDetailResponse"
+      },
+      "ProjectListItemResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "team_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Team Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "template_code": {
+            "type": "string",
+            "title": "Template Code"
+          },
+          "schema_version": {
+            "type": "integer",
+            "title": "Schema Version"
+          },
+          "active_sheet_id": {
+            "type": "string",
+            "title": "Active Sheet Id"
+          },
+          "sheets_count": {
+            "type": "integer",
+            "title": "Sheets Count"
+          },
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "team_id",
+          "name",
+          "template_code",
+          "schema_version",
+          "active_sheet_id",
+          "sheets_count",
+          "version",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "ProjectListItemResponse"
+      },
+      "ProjectUpdateRequest": {
+        "properties": {
+          "expected_version": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Expected Version"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Name"
+          },
+          "schema_version": {
+            "type": "integer",
+            "enum": [
+              2,
+              3
+            ],
+            "title": "Schema Version",
+            "default": 2
+          },
+          "active_sheet_id": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Active Sheet Id"
+          },
+          "compare_baseline_sheet_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Compare Baseline Sheet Id"
+          },
+          "sheets": {
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/ProcessSheetV2"
+                },
+                {
+                  "$ref": "#/components/schemas/ProcessSheetV3"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "schemaVersion",
+                "mapping": {
+                  "2": "#/components/schemas/ProcessSheetV2",
+                  "3": "#/components/schemas/ProcessSheetV3"
+                }
+              }
+            },
+            "type": "array",
+            "maxItems": 30,
+            "minItems": 1,
+            "title": "Sheets"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "expected_version",
+          "name",
+          "active_sheet_id",
+          "sheets"
+        ],
+        "title": "ProjectUpdateRequest"
+      },
+      "Safety": {
+        "properties": {
+          "accidentsCount": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Accidentscount"
+          },
+          "nearMissCount": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Nearmisscount"
+          },
+          "violations": {
+            "items": {
+              "$ref": "#/components/schemas/Violation"
+            },
+            "type": "array",
+            "title": "Violations"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "accidentsCount",
+          "nearMissCount",
+          "violations"
+        ],
+        "title": "Safety"
+      },
+      "ShiftConfig": {
+        "properties": {
+          "shiftLabel": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Shiftlabel"
+          },
+          "durationMin": {
+            "type": "integer",
+            "maximum": 2147483647.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Durationmin"
+          },
+          "taktSec": {
+            "type": "integer",
+            "maximum": 2147483647.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Taktsec"
+          },
+          "targetOutput": {
+            "type": "integer",
+            "maximum": 2147483647.0,
+            "minimum": 0.0,
+            "title": "Targetoutput"
+          },
+          "vppLimitMin": {
+            "type": "number",
+            "multipleOf": 0.01,
+            "maximum": 99999999.99,
+            "exclusiveMinimum": 0.0,
+            "title": "Vpplimitmin"
+          },
+          "timeUnitConfirmed": {
+            "type": "boolean",
+            "title": "Timeunitconfirmed"
+          },
+          "qualityYieldPct": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Qualityyieldpct"
+          },
+          "reworkUnits": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Reworkunits"
+          },
+          "defectUnits": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Defectunits"
+          },
+          "initialPipelineWip": {
+            "type": "boolean",
+            "title": "Initialpipelinewip"
+          },
+          "initialWipByEdge": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "integer",
+                  "minimum": 0.0
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Initialwipbyedge"
+          },
+          "singleSharedLogist": {
+            "type": "boolean",
+            "title": "Singlesharedlogist"
+          },
+          "simulationSeed": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Simulationseed"
+          },
+          "marksMode": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "manual"
+            ],
+            "title": "Marksmode"
+          },
+          "controlMarkMinutes": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "number",
+                  "minimum": 0.0
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Controlmarkminutes"
+          },
+          "planProfile": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "linear",
+                  "custom"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Planprofile"
+          },
+          "customPlanByMinute": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "integer",
+                  "minimum": 0.0
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Customplanbyminute"
+          },
+          "defectSequence": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "boolean"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Defectsequence"
+          },
+          "reworkSequence": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "boolean"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reworksequence"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "shiftLabel",
+          "durationMin",
+          "taktSec",
+          "targetOutput",
+          "vppLimitMin",
+          "timeUnitConfirmed",
+          "qualityYieldPct",
+          "reworkUnits",
+          "defectUnits",
+          "initialPipelineWip",
+          "singleSharedLogist",
+          "marksMode"
+        ],
+        "title": "ShiftConfig"
+      },
+      "ShiftRunCreateRequest": {
+        "properties": {
+          "sheet_key": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Sheet Key"
+          },
+          "project_version": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Project Version"
+          },
+          "engine_version": {
+            "type": "string",
+            "maxLength": 32,
+            "minLength": 1,
+            "title": "Engine Version"
+          },
+          "schema_version": {
+            "type": "integer",
+            "maximum": 2147483647.0,
+            "minimum": 1.0,
+            "title": "Schema Version"
+          },
+          "input_hash": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Input Hash"
+          },
+          "input_snapshot": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Input Snapshot"
+          },
+          "valid_output": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valid Output"
+          },
+          "raw_output": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 2147483647.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Raw Output"
+          },
+          "vpp_min": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vpp Min"
+          },
+          "bottleneck_node": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bottleneck Node"
+          },
+          "bottleneck_load_pct": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bottleneck Load Pct"
+          },
+          "nzp_qty": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Nzp Qty"
+          },
+          "nzp_rub": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Nzp Rub"
+          },
+          "total_cost_rub": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Total Cost Rub"
+          },
+          "revenue_rub": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Revenue Rub"
+          },
+          "profit_rub": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Profit Rub"
+          },
+          "unit_cost_rub": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unit Cost Rub"
+          },
+          "division_by_zero": {
+            "type": "boolean",
+            "title": "Division By Zero"
+          },
+          "marks": {
+            "items": {
+              "$ref": "#/components/schemas/ComputedMark"
+            },
+            "type": "array",
+            "title": "Marks"
+          },
+          "summary": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Summary"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "sheet_key",
+          "project_version",
+          "engine_version",
+          "schema_version",
+          "input_hash",
+          "input_snapshot",
+          "valid_output",
+          "raw_output",
+          "vpp_min",
+          "bottleneck_node",
+          "bottleneck_load_pct",
+          "nzp_qty",
+          "nzp_rub",
+          "total_cost_rub",
+          "revenue_rub",
+          "profit_rub",
+          "unit_cost_rub",
+          "division_by_zero",
+          "marks",
+          "summary"
+        ],
+        "title": "ShiftRunCreateRequest"
+      },
+      "ShiftRunResponse": {
+        "properties": {
+          "sheet_key": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Sheet Key"
+          },
+          "project_version": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Project Version"
+          },
+          "engine_version": {
+            "type": "string",
+            "maxLength": 32,
+            "minLength": 1,
+            "title": "Engine Version"
+          },
+          "schema_version": {
+            "type": "integer",
+            "maximum": 2147483647.0,
+            "minimum": 1.0,
+            "title": "Schema Version"
+          },
+          "input_hash": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Input Hash"
+          },
+          "input_snapshot": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Input Snapshot"
+          },
+          "valid_output": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valid Output"
+          },
+          "raw_output": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 2147483647.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Raw Output"
+          },
+          "vpp_min": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vpp Min"
+          },
+          "bottleneck_node": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bottleneck Node"
+          },
+          "bottleneck_load_pct": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bottleneck Load Pct"
+          },
+          "nzp_qty": {
+            "type": "string",
+            "title": "Nzp Qty"
+          },
+          "nzp_rub": {
+            "type": "string",
+            "title": "Nzp Rub"
+          },
+          "total_cost_rub": {
+            "type": "string",
+            "title": "Total Cost Rub"
+          },
+          "revenue_rub": {
+            "type": "string",
+            "title": "Revenue Rub"
+          },
+          "profit_rub": {
+            "type": "string",
+            "title": "Profit Rub"
+          },
+          "unit_cost_rub": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unit Cost Rub"
+          },
+          "division_by_zero": {
+            "type": "boolean",
+            "title": "Division By Zero"
+          },
+          "marks": {
+            "items": {
+              "$ref": "#/components/schemas/ComputedMark"
+            },
+            "type": "array",
+            "title": "Marks"
+          },
+          "summary": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Summary"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "project_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Project Id"
+          },
+          "created_by_user_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Created By User Id"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "sheet_key",
+          "project_version",
+          "engine_version",
+          "schema_version",
+          "input_hash",
+          "input_snapshot",
+          "valid_output",
+          "raw_output",
+          "vpp_min",
+          "bottleneck_node",
+          "bottleneck_load_pct",
+          "nzp_qty",
+          "nzp_rub",
+          "total_cost_rub",
+          "revenue_rub",
+          "profit_rub",
+          "unit_cost_rub",
+          "division_by_zero",
+          "marks",
+          "summary",
+          "id",
+          "project_id",
+          "created_by_user_id",
+          "created_at"
+        ],
+        "title": "ShiftRunResponse"
+      },
+      "ShiftRunSummaryResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "project_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Project Id"
+          },
+          "sheet_key": {
+            "type": "string",
+            "title": "Sheet Key"
+          },
+          "project_version": {
+            "type": "integer",
+            "title": "Project Version"
+          },
+          "engine_version": {
+            "type": "string",
+            "title": "Engine Version"
+          },
+          "schema_version": {
+            "type": "integer",
+            "title": "Schema Version"
+          },
+          "input_hash": {
+            "type": "string",
+            "title": "Input Hash"
+          },
+          "valid_output": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valid Output"
+          },
+          "raw_output": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Raw Output"
+          },
+          "vpp_min": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vpp Min"
+          },
+          "unit_cost_rub": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unit Cost Rub"
+          },
+          "division_by_zero": {
+            "type": "boolean",
+            "title": "Division By Zero"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "project_id",
+          "sheet_key",
+          "project_version",
+          "engine_version",
+          "schema_version",
+          "input_hash",
+          "valid_output",
+          "raw_output",
+          "vpp_min",
+          "unit_cost_rub",
+          "division_by_zero",
+          "created_at"
+        ],
+        "title": "ShiftRunSummaryResponse"
+      },
+      "Sticky": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Id"
+          },
+          "x": {
+            "type": "number",
+            "title": "X"
+          },
+          "y": {
+            "type": "number",
+            "title": "Y"
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 10000,
+            "title": "Text"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "x",
+          "y",
+          "text"
+        ],
+        "title": "Sticky"
+      },
+      "TeamBootstrapRequest": {
+        "properties": {
+          "team_code": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{3,64}$",
+            "title": "Team Code"
+          },
+          "team_title": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Team Title"
+          },
+          "leader_login": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_.-]{3,64}$",
+            "title": "Leader Login"
+          },
+          "password": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 8,
+            "title": "Password"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "team_code",
+          "team_title",
+          "leader_login",
+          "password"
+        ],
+        "title": "TeamBootstrapRequest"
+      },
+      "TemplatesResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "TemplatesResponse"
+      },
+      "UserProfileResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "login": {
+            "type": "string",
+            "title": "Login"
+          },
+          "team_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Team Id"
+          },
+          "team_code": {
+            "type": "string",
+            "title": "Team Code"
+          },
+          "team_title": {
+            "type": "string",
+            "title": "Team Title"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "leader",
+              "analyst",
+              "developer",
+              "checker"
+            ],
+            "title": "Role"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "login",
+          "team_id",
+          "team_code",
+          "team_title",
+          "role"
+        ],
+        "title": "UserProfileResponse"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "Violation": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Count"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "count"
+        ],
+        "title": "Violation"
+      }
+    },
+    "securitySchemes": {
+      "HTTPBearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  }
+}

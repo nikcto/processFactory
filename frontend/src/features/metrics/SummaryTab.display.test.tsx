@@ -63,8 +63,9 @@ it('keeps the baseline selector above Yamazumi and jumps to comparison after cho
   render(<SummaryTab {...props} onSetBaseline={onSetBaseline} slice="" stale={false} onShift={vi.fn()} />);
 
   const selector = screen.getByRole('combobox', { name: 'Было: базовый лист' });
+  const yamazumi = screen.getByRole('heading', { name: 'Ямазуми — загрузка РМ' }).closest('section')!;
+  expect(selector.compareDocumentPosition(yamazumi) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   const comparison = screen.getByRole('heading', { name: 'Было → Стало' }).closest('section')!;
-  expect(comparison.contains(selector)).toBe(true);
   const scrollIntoView = vi.fn(); comparison.scrollIntoView = scrollIntoView;
   await act(async () => { fireEvent.change(selector, { target: { value: 'baseline' } }); await Promise.resolve(); });
   expect(onSetBaseline).toHaveBeenCalledWith('baseline');

@@ -1,0 +1,46 @@
+[workspace]
+members = ["crates/domain", "crates/engine", "crates/server", "crates/web", "crates/build", "crates/launcher"]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.94"
+license = "UNLICENSED"
+
+[workspace.dependencies]
+pf-domain = { path = "crates/domain" }
+pf-engine = { path = "crates/engine" }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = { version = "1.0.154", features = ["preserve_order", "arbitrary_precision", "float_roundtrip"] }
+sha2 = "0.10"
+num-bigint = "0.4"
+num-traits = "0.2"
+ryu-js = "1"
+axum = "0.8.9"
+tokio = { version = "1.55.1", features = ["full"] }
+sqlx = { version = "0.9.1", default-features = false, features = ["runtime-tokio", "tls-rustls-ring", "postgres", "uuid", "chrono", "json", "bigdecimal", "migrate"] }
+uuid = { version = "1", features = ["v4", "serde", "js"] }
+chrono = { version = "0.4", features = ["serde"] }
+jsonwebtoken = { version = "10", default-features = false, features = ["rust_crypto"] }
+argon2 = { version = "0.5", features = ["std"] }
+rand = "0.8"
+bigdecimal = { version = "0.4", features = ["serde"] }
+base64 = "0.22"
+hex = "0.4"
+hmac = "0.12"
+tower = { version = "0.5", features = ["util"] }
+tower-http = { version = "0.6", features = ["cors", "trace", "fs", "set-header"] }
+http-body-util = "0.1"
+yew = { version = "0.23.0", features = ["csr"] }
+wasm-bindgen = "0.2.131"
+wasm-bindgen-futures = "0.4"
+web-sys = "0.3.108"
+js-sys = "0.3.108"
+gloo-net = "0.6"
+gloo-events = "0.2"
+
+[profile.release]
+lto = "thin"
+strip = "debuginfo"
+

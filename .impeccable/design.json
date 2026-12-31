@@ -1,0 +1,544 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-30T20:03:35.204Z",
+  "title": "Design System: Фабрика процессов",
+  "extensions": {
+    "colorMeta": {
+      "action": {
+        "displayName": "Активный синий",
+        "canonical": "#2457d3",
+        "role": "primary",
+        "tonalRamp": [
+          "oklch(15% 0.0398 263.76)",
+          "oklch(26% 0.0836 263.76)",
+          "oklch(38% 0.1393 263.76)",
+          "oklch(50% 0.1990 263.76)",
+          "oklch(62% 0.1692 263.76)",
+          "oklch(74% 0.1154 263.76)",
+          "oklch(85% 0.0597 263.76)",
+          "oklch(95% 0.0199 263.76)"
+        ]
+      },
+      "action-hover": {
+        "displayName": "Синий при наведении",
+        "canonical": "#1947b7",
+        "role": "primary",
+        "tonalRamp": [
+          "oklch(15% 0.0368 263.63)",
+          "oklch(26% 0.0773 263.63)",
+          "oklch(38% 0.1289 263.63)",
+          "oklch(50% 0.1841 263.63)",
+          "oklch(62% 0.1565 263.63)",
+          "oklch(74% 0.1068 263.63)",
+          "oklch(85% 0.0552 263.63)",
+          "oklch(95% 0.0184 263.63)"
+        ]
+      },
+      "bg-selected": {
+        "displayName": "Выделение",
+        "canonical": "#ebf1ff",
+        "role": "primary",
+        "tonalRamp": [
+          "oklch(15% 0.0040 267.32)",
+          "oklch(26% 0.0084 267.32)",
+          "oklch(38% 0.0139 267.32)",
+          "oklch(50% 0.0199 267.32)",
+          "oklch(62% 0.0169 267.32)",
+          "oklch(74% 0.0115 267.32)",
+          "oklch(85% 0.0060 267.32)",
+          "oklch(95% 0.0020 267.32)"
+        ]
+      },
+      "bg-app": {
+        "displayName": "Фон приложения и схемы",
+        "canonical": "#f7f9fc",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0009 258.36)",
+          "oklch(26% 0.0019 258.36)",
+          "oklch(38% 0.0032 258.36)",
+          "oklch(50% 0.0045 258.36)",
+          "oklch(62% 0.0038 258.36)",
+          "oklch(74% 0.0026 258.36)",
+          "oklch(85% 0.0014 258.36)",
+          "oklch(95% 0.0005 258.36)"
+        ]
+      },
+      "bg-surface": {
+        "displayName": "Рабочая поверхность",
+        "canonical": "#ffffff",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0000 0.00)",
+          "oklch(26% 0.0000 0.00)",
+          "oklch(38% 0.0000 0.00)",
+          "oklch(50% 0.0000 0.00)",
+          "oklch(62% 0.0000 0.00)",
+          "oklch(74% 0.0000 0.00)",
+          "oklch(85% 0.0000 0.00)",
+          "oklch(95% 0.0000 0.00)"
+        ]
+      },
+      "bg-hover": {
+        "displayName": "Наведение",
+        "canonical": "#eff3f8",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0016 253.89)",
+          "oklch(26% 0.0033 253.89)",
+          "oklch(38% 0.0056 253.89)",
+          "oklch(50% 0.0080 253.89)",
+          "oklch(62% 0.0068 253.89)",
+          "oklch(74% 0.0046 253.89)",
+          "oklch(85% 0.0024 253.89)",
+          "oklch(95% 0.0008 253.89)"
+        ]
+      },
+      "text-primary": {
+        "displayName": "Основной текст",
+        "canonical": "#162537",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0080 253.69)",
+          "oklch(26% 0.0167 253.69)",
+          "oklch(38% 0.0279 253.69)",
+          "oklch(50% 0.0398 253.69)",
+          "oklch(62% 0.0338 253.69)",
+          "oklch(74% 0.0231 253.69)",
+          "oklch(85% 0.0119 253.69)",
+          "oklch(95% 0.0040 253.69)"
+        ]
+      },
+      "text-secondary": {
+        "displayName": "Пояснения",
+        "canonical": "#546377",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0074 255.73)",
+          "oklch(26% 0.0156 255.73)",
+          "oklch(38% 0.0259 255.73)",
+          "oklch(50% 0.0371 255.73)",
+          "oklch(62% 0.0315 255.73)",
+          "oklch(74% 0.0215 255.73)",
+          "oklch(85% 0.0111 255.73)",
+          "oklch(95% 0.0037 255.73)"
+        ]
+      },
+      "border-subtle": {
+        "displayName": "Разделитель",
+        "canonical": "#dce2eb",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0028 258.38)",
+          "oklch(26% 0.0058 258.38)",
+          "oklch(38% 0.0097 258.38)",
+          "oklch(50% 0.0139 258.38)",
+          "oklch(62% 0.0118 258.38)",
+          "oklch(74% 0.0080 258.38)",
+          "oklch(85% 0.0042 258.38)",
+          "oklch(95% 0.0014 258.38)"
+        ]
+      },
+      "border-control": {
+        "displayName": "Контур поля",
+        "canonical": "#c8d1de",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0041 257.51)",
+          "oklch(26% 0.0086 257.51)",
+          "oklch(38% 0.0144 257.51)",
+          "oklch(50% 0.0205 257.51)",
+          "oklch(62% 0.0175 257.51)",
+          "oklch(74% 0.0119 257.51)",
+          "oklch(85% 0.0062 257.51)",
+          "oklch(95% 0.0021 257.51)"
+        ]
+      },
+      "diagram-grid": {
+        "displayName": "Точки схемы",
+        "canonical": "#ccd6e4",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0044 256.77)",
+          "oklch(26% 0.0093 256.77)",
+          "oklch(38% 0.0155 256.77)",
+          "oklch(50% 0.0222 256.77)",
+          "oklch(62% 0.0189 256.77)",
+          "oklch(74% 0.0129 256.77)",
+          "oklch(85% 0.0067 256.77)",
+          "oklch(95% 0.0022 256.77)"
+        ]
+      },
+      "diagram-stock-fill": {
+        "displayName": "Стикер",
+        "canonical": "#ffe4a8",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15% 0.0164 86.52)",
+          "oklch(26% 0.0344 86.52)",
+          "oklch(38% 0.0573 86.52)",
+          "oklch(50% 0.0819 86.52)",
+          "oklch(62% 0.0696 86.52)",
+          "oklch(74% 0.0475 86.52)",
+          "oklch(85% 0.0246 86.52)",
+          "oklch(95% 0.0082 86.52)"
+        ]
+      },
+      "status-success": {
+        "displayName": "Готово",
+        "canonical": "#1f6846",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15% 0.0182 159.11)",
+          "oklch(26% 0.0382 159.11)",
+          "oklch(38% 0.0636 159.11)",
+          "oklch(50% 0.0909 159.11)",
+          "oklch(62% 0.0772 159.11)",
+          "oklch(74% 0.0527 159.11)",
+          "oklch(85% 0.0273 159.11)",
+          "oklch(95% 0.0091 159.11)"
+        ]
+      },
+      "status-warning": {
+        "displayName": "Предупреждение",
+        "canonical": "#7d460c",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15% 0.0200 60.00)",
+          "oklch(26% 0.0420 60.00)",
+          "oklch(38% 0.0699 60.00)",
+          "oklch(50% 0.0999 60.00)",
+          "oklch(62% 0.0849 60.00)",
+          "oklch(74% 0.0579 60.00)",
+          "oklch(85% 0.0300 60.00)",
+          "oklch(95% 0.0100 60.00)"
+        ]
+      },
+      "status-danger": {
+        "displayName": "Ошибка",
+        "canonical": "#9e2f33",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15% 0.0293 22.79)",
+          "oklch(26% 0.0615 22.79)",
+          "oklch(38% 0.1025 22.79)",
+          "oklch(50% 0.1464 22.79)",
+          "oklch(62% 0.1245 22.79)",
+          "oklch(74% 0.0849 22.79)",
+          "oklch(85% 0.0439 22.79)",
+          "oklch(95% 0.0146 22.79)"
+        ]
+      },
+      "status-provisional": {
+        "displayName": "Предварительно",
+        "canonical": "#52477d",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15% 0.0176 291.70)",
+          "oklch(26% 0.0369 291.70)",
+          "oklch(38% 0.0615 291.70)",
+          "oklch(50% 0.0878 291.70)",
+          "oklch(62% 0.0746 291.70)",
+          "oklch(74% 0.0509 291.70)",
+          "oklch(85% 0.0263 291.70)",
+          "oklch(95% 0.0088 291.70)"
+        ]
+      },
+      "status-sync": {
+        "displayName": "Синхронизация",
+        "canonical": "#1d5f66",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15% 0.0131 205.22)",
+          "oklch(26% 0.0274 205.22)",
+          "oklch(38% 0.0457 205.22)",
+          "oklch(50% 0.0653 205.22)",
+          "oklch(62% 0.0555 205.22)",
+          "oklch(74% 0.0379 205.22)",
+          "oklch(85% 0.0196 205.22)",
+          "oklch(95% 0.0065 205.22)"
+        ]
+      },
+      "status-success-bg": {
+        "displayName": "Фон «Готово»",
+        "canonical": "#f0f6f2",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15% 0.0017 157.09)",
+          "oklch(26% 0.0035 157.09)",
+          "oklch(38% 0.0058 157.09)",
+          "oklch(50% 0.0083 157.09)",
+          "oklch(62% 0.0070 157.09)",
+          "oklch(74% 0.0048 157.09)",
+          "oklch(85% 0.0025 157.09)",
+          "oklch(95% 0.0008 157.09)"
+        ]
+      },
+      "status-warning-bg": {
+        "displayName": "Фон «Предупреждение»",
+        "canonical": "#faf5ec",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15% 0.0026 82.43)",
+          "oklch(26% 0.0055 82.43)",
+          "oklch(38% 0.0092 82.43)",
+          "oklch(50% 0.0131 82.43)",
+          "oklch(62% 0.0111 82.43)",
+          "oklch(74% 0.0076 82.43)",
+          "oklch(85% 0.0039 82.43)",
+          "oklch(95% 0.0013 82.43)"
+        ]
+      },
+      "status-danger-bg": {
+        "displayName": "Фон «Ошибка»",
+        "canonical": "#fbf1f1",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15% 0.0022 17.35)",
+          "oklch(26% 0.0045 17.35)",
+          "oklch(38% 0.0075 17.35)",
+          "oklch(50% 0.0108 17.35)",
+          "oklch(62% 0.0092 17.35)",
+          "oklch(74% 0.0063 17.35)",
+          "oklch(85% 0.0032 17.35)",
+          "oklch(95% 0.0011 17.35)"
+        ]
+      },
+      "status-provisional-bg": {
+        "displayName": "Фон «Предварительно»",
+        "canonical": "#f4f3f8",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15% 0.0013 295.47)",
+          "oklch(26% 0.0028 295.47)",
+          "oklch(38% 0.0047 295.47)",
+          "oklch(50% 0.0067 295.47)",
+          "oklch(62% 0.0057 295.47)",
+          "oklch(74% 0.0039 295.47)",
+          "oklch(85% 0.0020 295.47)",
+          "oklch(95% 0.0007 295.47)"
+        ]
+      },
+      "status-sync-bg": {
+        "displayName": "Фон «Синхронизация»",
+        "canonical": "#f1f6f7",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15% 0.0011 211.06)",
+          "oklch(26% 0.0023 211.06)",
+          "oklch(38% 0.0038 211.06)",
+          "oklch(50% 0.0055 211.06)",
+          "oklch(62% 0.0047 211.06)",
+          "oklch(74% 0.0032 211.06)",
+          "oklch(85% 0.0016 211.06)",
+          "oklch(95% 0.0005 211.06)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "auth-brand": {
+        "displayName": "Название на входе",
+        "purpose": "Название на входе"
+      },
+      "projects-title": {
+        "displayName": "Заголовок проектов",
+        "purpose": "Заголовок проектов"
+      },
+      "auth-heading": {
+        "displayName": "Способ входа",
+        "purpose": "Способ входа"
+      },
+      "workspace": {
+        "displayName": "Заголовок метрик",
+        "purpose": "Заголовок метрик"
+      },
+      "section": {
+        "displayName": "Заголовки разделов",
+        "purpose": "Заголовки разделов"
+      },
+      "panel": {
+        "displayName": "Заголовки панелей",
+        "purpose": "Заголовки панелей"
+      },
+      "body": {
+        "displayName": "Рабочий текст",
+        "purpose": "Рабочий текст"
+      },
+      "help": {
+        "displayName": "Подсказки и состояние сохранения",
+        "purpose": "Подсказки и состояние сохранения"
+      }
+    },
+    "shadows": [
+      {
+        "name": "overlay",
+        "value": "0 8px 28px rgb(23 43 64 / 18%)",
+        "purpose": "Меню, диалоги и временные панели"
+      },
+      {
+        "name": "auth",
+        "value": "0 10px 36px #192b460c, 0 1px 3px #192b4606",
+        "purpose": "Форма входа"
+      }
+    ],
+    "motion": [
+      {
+        "name": "bkizp",
+        "value": "border-color .15s, background-color .15s",
+        "purpose": "Детали БКИЗП"
+      },
+      {
+        "name": "yamazumi",
+        "value": "height .2s ease",
+        "purpose": "Высота столбцов Ямазуми"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "editor-desktop-min",
+        "value": "1100px"
+      },
+      {
+        "name": "editor-overlay-max",
+        "value": "1099px"
+      },
+      {
+        "name": "registry-max",
+        "value": "48rem"
+      },
+      {
+        "name": "metrics-max",
+        "value": "767px"
+      },
+      {
+        "name": "bottom-tools-max",
+        "value": "760px"
+      },
+      {
+        "name": "compact-menu-max",
+        "value": "699px"
+      },
+      {
+        "name": "dialog-max",
+        "value": "599px"
+      },
+      {
+        "name": "auth-max",
+        "value": "33rem"
+      },
+      {
+        "name": "zoom-compact-max",
+        "value": "420px"
+      },
+      {
+        "name": "auth-stack-max",
+        "value": "19rem"
+      }
+    ],
+    "focus": {
+      "width": "2px",
+      "offset": "2px",
+      "canvasOffset": "4px",
+      "color": "#2457d3"
+    }
+  },
+  "components": [
+    {
+      "name": "Основная кнопка",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Основная кнопка в рабочей области.",
+      "html": "<button type=\"button\" class=\"ds-primary\">Сохранить</button>",
+      "css": ".ds-primary{box-sizing:border-box;font:400 14px/1.428571 var(--font-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",Arial,sans-serif);color:var(--text-primary,#162537);background:var(--bg-surface,#fff);border:1px solid var(--border-control,#c8d1de);border-radius:var(--radius-control,8px);min-height:36px;padding:6px 12px;cursor:pointer;color:white;background:var(--action,#2457d3);border-color:var(--action,#2457d3)}.ds-primary:is(:hover,:active):enabled{background:var(--action-hover,#1947b7);border-color:var(--action-hover,#1947b7)}.ds-primary:focus-visible{outline:2px solid var(--focus-ring,#2457d3);outline-offset:2px;}.ds-primary:disabled{background:var(--bg-subtle,#f7f9fc);color:var(--text-secondary,#546377);border-color:var(--border-subtle,#dce2eb);cursor:not-allowed}@media(pointer:coarse),(max-width:599px){.ds-primary{min-height:44px;min-width:44px}}"
+    },
+    {
+      "name": "Обычная кнопка",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Обычная кнопка в рабочей области.",
+      "html": "<button type=\"button\" class=\"ds-secondary\">Отмена</button>",
+      "css": ".ds-secondary{box-sizing:border-box;font:400 14px/1.428571 var(--font-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",Arial,sans-serif);color:var(--text-primary,#162537);background:var(--bg-surface,#fff);border:1px solid var(--border-control,#c8d1de);border-radius:var(--radius-control,8px);min-height:36px;padding:6px 12px;cursor:pointer;}.ds-secondary:is(:hover,:active):enabled{background:var(--bg-hover,#eff3f8)}.ds-secondary:focus-visible{outline:2px solid var(--focus-ring,#2457d3);outline-offset:2px;}.ds-secondary:disabled{background:var(--bg-subtle,#f7f9fc);color:var(--text-secondary,#546377);border-color:var(--border-subtle,#dce2eb);cursor:not-allowed}@media(pointer:coarse),(max-width:599px){.ds-secondary{min-height:44px;min-width:44px}}"
+    },
+    {
+      "name": "Удаление",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Удаление в рабочей области.",
+      "html": "<button type=\"button\" class=\"ds-danger\">Удалить карточку</button>",
+      "css": ".ds-danger{box-sizing:border-box;font:400 14px/1.428571 var(--font-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",Arial,sans-serif);color:var(--text-primary,#162537);background:var(--bg-surface,#fff);border:1px solid var(--border-control,#c8d1de);border-radius:var(--radius-control,8px);min-height:36px;padding:6px 12px;cursor:pointer;border-color:var(--status-danger,#9e2f33);color:var(--status-danger,#9e2f33)}.ds-danger:is(:hover,:active):enabled{background:var(--bg-hover,#eff3f8)}.ds-danger:focus-visible{outline:2px solid var(--focus-ring,#2457d3);outline-offset:2px;}.ds-danger:disabled{background:var(--bg-subtle,#f7f9fc);color:var(--text-secondary,#546377);border-color:var(--border-subtle,#dce2eb);cursor:not-allowed}@media(pointer:coarse),(max-width:599px){.ds-danger{min-height:44px;min-width:44px}}"
+    },
+    {
+      "name": "Текстовая команда",
+      "kind": "button",
+      "refersTo": "button-text",
+      "description": "Текстовая команда в рабочей области.",
+      "html": "<button type=\"button\" class=\"ds-text\">К журналу</button>",
+      "css": ".ds-text{box-sizing:border-box;font:400 14px/1.428571 var(--font-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",Arial,sans-serif);color:var(--text-primary,#162537);background:var(--bg-surface,#fff);border:1px solid var(--border-control,#c8d1de);border-radius:var(--radius-control,8px);min-height:36px;padding:6px 12px;cursor:pointer;border-color:transparent;background:transparent;color:var(--action,#2457d3)}.ds-text:is(:hover,:active):enabled{background:var(--bg-hover,#eff3f8)}.ds-text:focus-visible{outline:2px solid var(--focus-ring,#2457d3);outline-offset:2px;}.ds-text:disabled{background:var(--bg-subtle,#f7f9fc);color:var(--text-secondary,#546377);border-color:var(--border-subtle,#dce2eb);cursor:not-allowed}@media(pointer:coarse),(max-width:599px){.ds-text{min-height:44px;min-width:44px}}"
+    },
+    {
+      "name": "Поле свойства",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Редактирование названия операции.",
+      "html": "<label class=\"ds-field\">Название<input value=\"Сборка насоса\"></label>",
+      "css": ".ds-field{display:grid;gap:8px;color:var(--text-primary,#162537);font:14px/1.428571 var(--font-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",Arial,sans-serif)}.ds-field input{box-sizing:border-box;font:400 14px/1.428571 var(--font-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",Arial,sans-serif);color:var(--text-primary,#162537);background:var(--bg-surface,#fff);border:1px solid var(--border-control,#c8d1de);border-radius:var(--radius-control,8px);min-height:36px;padding:7px 10px;width:100%;min-width:0;caret-color:var(--action,#2457d3)}.ds-field input:is(:hover,:active){cursor:text}.ds-field input:focus-visible{outline:2px solid var(--focus-ring,#2457d3);outline-offset:2px;}.ds-field input[aria-invalid=true]{border-color:var(--status-danger,#9e2f33)}.ds-field input:disabled{background:var(--bg-subtle,#f7f9fc);color:var(--text-secondary,#546377);border-color:var(--border-subtle,#dce2eb);cursor:not-allowed}@media(pointer:coarse),(max-width:599px){.ds-field input{min-height:44px;font-size:16px}}"
+    },
+    {
+      "name": "Разделы метрик",
+      "kind": "nav",
+      "refersTo": "tab-selected",
+      "description": "Текущий раздел отмечен линией.",
+      "html": "<div class=\"ds-tabs\" role=\"tablist\" aria-label=\"Метрики\"><button role=\"tab\" aria-selected=\"true\">Сводка</button><button role=\"tab\" aria-selected=\"false\">Потери</button></div>",
+      "css": ".ds-tabs{display:flex;border-bottom:1px solid var(--border-subtle,#dce2eb)}.ds-tabs button{box-sizing:border-box;font:400 14px/1.428571 var(--font-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",Arial,sans-serif);color:var(--text-primary,#162537);background:var(--bg-surface,#fff);border:1px solid var(--border-control,#c8d1de);border-radius:var(--radius-control,8px);min-height:36px;border:0;border-radius:0;border-bottom:2px solid transparent;padding:10px 14px;color:var(--text-secondary,#546377);background:transparent;cursor:pointer}.ds-tabs button[aria-selected=true]{color:var(--action,#2457d3);border-color:currentColor;font-weight:600}.ds-tabs button:is(:hover,:active){background:var(--bg-hover,#eff3f8)}.ds-tabs button:focus-visible{outline:2px solid var(--focus-ring,#2457d3);outline-offset:2px;}"
+    },
+    {
+      "name": "Предупреждение",
+      "kind": "chip",
+      "refersTo": "status-warning",
+      "description": "Текстовое обозначение состояния.",
+      "html": "<span class=\"ds-status\" role=\"status\">Не применено</span>",
+      "css": ".ds-status{display:inline-flex;gap:4px;font:12px/1.5 var(--font-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",Arial,sans-serif);color:var(--status-warning,#7d460c);background:var(--status-warning-bg,#faf5ec);padding:4px 8px;border-radius:8px}"
+    },
+    {
+      "name": "Форма входа",
+      "kind": "card",
+      "refersTo": "auth-form",
+      "description": "Группировка полей и основное действие.",
+      "html": "<section class=\"ds-auth\"><h2>Вход в команду</h2><label>Логин команды<input autocomplete=\"username\"></label><label>Пароль<input type=\"password\" autocomplete=\"current-password\"></label><button type=\"button\">Войти</button></section>",
+      "css": ".ds-auth{box-sizing:border-box;display:grid;gap:17px;max-width:500px;padding:10px 36px 29px;background:var(--bg-surface,#fff);border:1px solid var(--border-subtle,#dce2eb);border-radius:16px;box-shadow:0 10px 36px #192b460c,0 1px 3px #192b4606;color:var(--text-primary,#162537);font:600 14px/1.45 var(--font-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",Arial,sans-serif)}.ds-auth h2{margin:0;font:700 25px/1.3 var(--font-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",Arial,sans-serif);letter-spacing:-.45px}.ds-auth input,.ds-auth button{box-sizing:border-box;font:400 14px/1.428571 var(--font-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",Arial,sans-serif);color:var(--text-primary,#162537);background:var(--bg-surface,#fff);border:1px solid var(--border-control,#c8d1de);border-radius:var(--radius-control,8px);min-height:36px;width:100%;min-width:0;min-height:48px}.ds-auth input{margin-top:7px;padding:7px 13px;font-size:16px;border-color:#aebaca;box-shadow:0 1px 2px #13203606}.ds-auth input:focus{outline:3px solid #e1eaff;border-color:var(--action,#2457d3)}.ds-auth button{padding:6px 12px;color:white;background:var(--action,#2457d3);font-weight:600;font-size:15px;border-color:var(--action,#2457d3);box-shadow:0 1px 2px #142a571f;cursor:pointer;margin-top:5px}.ds-auth button:is(:hover,:active){background:var(--action-hover,#1947b7)}.ds-auth button:focus-visible{outline:2px solid var(--focus-ring,#2457d3);outline-offset:2px;}@media(max-width:33rem){.ds-auth{padding:6px clamp(12px,4vw,22px) 22px}.ds-auth h2{font-size:22px}}"
+    },
+    {
+      "name": "Выбранная операция",
+      "kind": "custom",
+      "refersTo": "node-selected",
+      "description": "Узел схемы при масштабе 100%.",
+      "html": "<svg width=\"180\" height=\"96\" viewBox=\"0 0 180 96\"><g class=\"ds-node\" transform=\"translate(8 8)\" role=\"button\" aria-label=\"Сборка насоса\" tabindex=\"0\" aria-pressed=\"true\"><rect width=\"164\" height=\"80\" rx=\"7\"/><path d=\"M7 2H157\"/><text x=\"10\" y=\"23\">Сборка насоса</text><text x=\"10\" y=\"43\">100 сек · 1 чел.</text><text x=\"10\" y=\"63\">Загрузка 83.33%</text></g></svg>",
+      "css": ".ds-node{cursor:grab}.ds-node rect{stroke:#aab8ca;fill:var(--bg-surface,#fff);stroke-width:1.2}.ds-node path{stroke:var(--action,#2457d3);stroke-width:3;stroke-linecap:round}.ds-node:is(:hover,:focus-visible,:active,[aria-pressed=true]) rect{stroke:var(--action,#2457d3)}.ds-node[aria-pressed=true] rect{fill:var(--bg-selected,#ebf1ff);stroke-width:2.5}.ds-node:focus-visible{outline:2px solid var(--focus-ring,#2457d3);outline-offset:2px;outline-offset:4px}.ds-node text{font:12px var(--font-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",Arial,sans-serif);fill:var(--text-secondary,#546377);font-variant-numeric:tabular-nums}.ds-node text:first-of-type{font-weight:600;font-size:13px;fill:var(--text-primary,#162537)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Рабочий лист фабрики",
+    "overview": "На светлом поле видны белые рабочие области. Синий знак фабрики помогает узнать приложение на входе, в списке проектов и в редакторе. Тонкие линии отделяют команды от данных. Внутри схемы те же линии показывают направление потока.\n\nПользователь сверяет длительность операции на схеме, в свойствах и в таблице. Во всех трёх местах название читается первым, единицы стоят рядом с числом, а табличные цифры сохраняют ширину разрядов.",
+    "keyCharacteristics": [
+      "Подчёркивание показывает текущий лист, заливка и контур выделяют объект.",
+      "На схеме цвет верхней черты повторяет образец из каталога.",
+      "Сводка подписывает источник чисел и различает ноль и отсутствие данных."
+    ],
+    "rules": [],
+    "dos": [
+      "Do сохранять под активной вкладкой линию 2px и выделять подпись начертанием 600.",
+      "Do подписывать состояние сохранения и источник чисел словами.",
+      "Do оставлять таблице собственную прокрутку, а схеме доступные кнопки масштаба."
+    ],
+    "donts": [
+      "Don't закрывать крайние узлы плавающей панелью масштаба.",
+      "Don't подменять пропуск нулём или называть прогноз фактом.",
+      "Don't разносить строки реестра по отдельным карточкам с тенями."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "79e4eff3ebb0dce55b11bf0a9da42e1591ad7567c3fb0655bb22a2cf9517955f"
+  }
+}

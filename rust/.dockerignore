@@ -1,0 +1,14 @@
+**
+!Cargo.toml
+!Cargo.lock
+!crates/
+!crates/**
+**/target
+**/dist
+**/node_modules
+**/tests
+**/.git
+**/.env*
+**/*.key
+**/*.pem
+**/.DS_Store
